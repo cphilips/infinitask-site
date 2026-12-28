@@ -56,7 +56,7 @@ a { color: inherit; }
 .bar__row { display: flex; align-items: center; gap: 2.25rem; height: 64px; }
 .bar__brand { display: flex; align-items: center; gap: .55rem; font-weight: 700; font-size: 1.15rem; letter-spacing: -.02em; text-decoration: none; }
 .bar__brand img { width: 30px; }
-.bar__brand img, .foot__brand img, .get > img { border-radius: 23%; }
+.bar__brand img, .foot__brand img, .plan__brand > img:first-child, .get > img { border-radius: 23%; }
 .wordmark { display: block; width: 90px; aspect-ratio: 795 / 150; background: currentColor; -webkit-mask: url('../img/icon/logomark-white.webp') center / contain no-repeat; mask: url('../img/icon/logomark-white.webp') center / contain no-repeat; forced-color-adjust: none; }
 .foot .wordmark { width: 82px; }
 .bar__links { display: flex; gap: 1.6rem; margin-right: auto; }
@@ -298,8 +298,10 @@ html:has(dialog[open]) { overflow: hidden; }
 .price { padding: clamp(80px, 10vw, 140px) 0 0; background: linear-gradient(var(--tile) calc(100% - 150px), var(--night) 0); }
 .plans { display: grid; grid-template-columns: 1fr 1.6fr; gap: var(--gap); }
 .plan { position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; min-height: 540px; padding: clamp(28px, 3.4vw, 44px); border-radius: var(--r); background: var(--page); border: 1px solid var(--edge); }
-.plan h3 { font-size: 1.15rem; line-height: 26px; }
-.plan__price { margin: 1.5rem 0; font-family: var(--head); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300; line-height: 1; letter-spacing: -.035em; color: var(--ink); }
+.plan__brand { display: flex; align-items: center; gap: 7px; color: var(--ink); }
+.plan__brand > img:first-child { width: 32px; }
+.plan__brand .wordmark { width: 110px; }
+.plan__price { margin: 1.3rem 0 1.5rem; font-family: var(--head); font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 300; line-height: 1; letter-spacing: -.035em; color: var(--ink); }
 .plan ul { display: grid; gap: .6rem; margin-bottom: 2rem; }
 .plan li { position: relative; padding-left: 1.9rem; color: var(--ink-2); }
 .plan li::before { content: ''; position: absolute; left: 0; top: .42em; width: 13px; height: 7px; border: solid var(--ink); border-width: 0 0 2px 2px; rotate: -45deg; border-radius: 1px; }
@@ -307,7 +309,7 @@ html:has(dialog[open]) { overflow: hidden; }
 .plan--pro { isolation: isolate; 
   /* The Pro artwork's gold, coral and violet (Background-Colour2 in the app), turned down low */
   background: radial-gradient(46% 52% at 104% -4%, rgba(251, 208, 110, .30), transparent), radial-gradient(56% 62% at 88% 26%, rgba(249, 134, 147, .32), transparent), radial-gradient(78% 84% at 88% 104%, rgba(119, 96, 250, .50), transparent), #171928; }
-.plan--pro .pro__badge { margin: 0; }
+.plan--pro .pro__badge { margin: 0 0 0 3px; }
 .plan--pro li, .plan--pro p.fine { color: #D3D6E6; }
 .plan__mark { position: absolute; z-index: -1; right: -6%; top: 50%; width: 42%; translate: 0 -50%; opacity: .24; filter: blur(1.5px); }
 

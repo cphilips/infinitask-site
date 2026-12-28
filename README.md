@@ -159,7 +159,7 @@ both once they are live.
 ## A note on caching
 
 The three pages load the CSS and JS with a version on the end, e.g.
-`css/new.css?v=20261227n`. **Change it in all three pages whenever you edit a CSS or
+`css/new.css?v=20261228a`. **Change it in all three pages whenever you edit a CSS or
 JS file**, or browsers will keep serving the old copy. Any new value works.
 
 Without this, a CSS change can look like it did not work at all. It cost us
