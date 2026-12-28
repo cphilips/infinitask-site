@@ -1,6 +1,8 @@
-"""Build the device frames and screenshots for the start-screen carousel.
+"""Build the device frames and screenshots for the start-screen carousel,
+and the extra phones in the "Add Tasks" marquee (img/reel).
 
-    python3 tools/build-hero-assets.py
+    python3 tools/build-hero-assets.py            (everything)
+    python3 tools/build-hero-assets.py NAME ...   (just those screenshots)
 
 Run from the Website folder. Writes into img/frames and img/shots.
 
@@ -30,6 +32,7 @@ one came from. The Desktop ones were taken on 15 November 2026 for this.
 
 import os
 import shutil
+import sys
 from PIL import Image, ImageDraw
 
 HOME = os.path.expanduser('~')
@@ -37,6 +40,9 @@ SHOTS = os.path.join(HOME, 'Developer/InfiniTask/App Store Screenshots')
 BEZELS = os.path.join(SHOTS, 'Bezels')
 DESK = os.path.join(HOME, 'Desktop')
 HERO = os.path.join(SHOTS, 'Website Hero')     # Craig's 920 x 2000 exports for the site
+# Captured on 15 November 2026 for the "Add Tasks" marquee, from the
+# DEBUG demo data (the made-up Projects and Notebooks in DemoData.swift).
+CAROUSEL = os.path.join(SHOTS, 'Website Carousel')
 
 # out name -> (source, output width, crop box or None)
 SOURCES = {
@@ -56,6 +62,41 @@ SOURCES = {
     # Whole: the iPad Pro bezel's screen is 4:3, like the capture.
     '56-hero-ipad-land.webp':
         (DESK + '/Screenshot iPad Pro 13-inch (M5) 15-11-2026 at 10.02.32.png', 2000, None),
+    # The marquee's folded Duos, one per Pro theme, as tall as its iPhones.
+    'reel/reel-duo-rose-yoga.webp':
+        (CAROUSEL + '/Duo folded - Yoga & Breath (Rose).png', 700, None),
+    'reel/reel-duo-grey-ocean-road.webp':
+        (CAROUSEL + '/Duo folded - Great Ocean Road Trip (Moon Grey).png', 700, None),
+    'reel/reel-duo-black-pilot.webp':
+        (CAROUSEL + '/Duo folded - Record the pilot (Pure Black).png', 700, None),
+    'reel/reel-duo-taupe-cafe.webp':
+        (CAROUSEL + '/Duo folded - Little Fern Cafe (Taupe).png', 700, None),
+    # The marquee's iPhones, three per Pro theme, at the reel's own 560 px.
+    # iPhone 17 Pro simulator on iOS 26.5 (the only iPhone runtime then).
+    'reel/reel-iphone-taupe-glaze.webp':
+        (CAROUSEL + '/iPhone - Glaze the test tiles (Taupe).png', 560, None),
+    'reel/reel-iphone-grey-projects.webp':
+        (CAROUSEL + '/iPhone - Projects (Moon Grey).png', 560, None),
+    'reel/reel-iphone-rose-cafe.webp':
+        (CAROUSEL + '/iPhone - Little Fern Cafe (Rose).png', 560, None),
+    'reel/reel-iphone-black-ocean-road.webp':
+        (CAROUSEL + '/iPhone - Great Ocean Road Trip (Pure Black).png', 560, None),
+    'reel/reel-iphone-taupe-notebooks.webp':
+        (CAROUSEL + '/iPhone - Notebooks (Taupe).png', 560, None),
+    'reel/reel-iphone-grey-surf-note.webp':
+        (CAROUSEL + '/iPhone - Bells Saturday Dawn (Moon Grey).png', 560, None),
+    'reel/reel-iphone-rose-sourdough.webp':
+        (CAROUSEL + '/iPhone - Sourdough Diaries (Rose).png', 560, None),
+    'reel/reel-iphone-black-film.webp':
+        (CAROUSEL + '/iPhone - Film Photography (Pure Black).png', 560, None),
+    'reel/reel-iphone-taupe-today.webp':
+        (CAROUSEL + '/iPhone - Today (Taupe).png', 560, None),
+    'reel/reel-iphone-grey-paint.webp':
+        (CAROUSEL + '/iPhone - Pick the paint colour (Moon Grey).png', 560, None),
+    'reel/reel-iphone-rose-roasts.webp':
+        (CAROUSEL + '/iPhone - Taste the new roasts (Rose).png', 560, None),
+    'reel/reel-iphone-black-sunrise.webp':
+        (CAROUSEL + '/iPhone - Catch the sunrise (Pure Black).png', 560, None),
 }
 
 # The folded Duo's screen is nearly square on the hinge side and round on
@@ -69,6 +110,10 @@ SOURCES = {
 CORNERS = {
     '50-hero-duo-folded.webp':      (965, 1400, (12, 120, 120, 12)),
     '51-hero-duo-folded-land.webp': (1400, 965, (12, 12, 120, 120)),   # turned clockwise
+    'reel/reel-duo-rose-yoga.webp':       (965, 1400, (12, 120, 120, 12)),
+    'reel/reel-duo-grey-ocean-road.webp': (965, 1400, (12, 120, 120, 12)),
+    'reel/reel-duo-black-pilot.webp':     (965, 1400, (12, 120, 120, 12)),
+    'reel/reel-duo-taupe-cafe.webp':      (965, 1400, (12, 120, 120, 12)),
 }
 
 # The upright iPad (img/shots/40-start-ipad.webp) is not rebuilt here: it is
@@ -121,13 +166,20 @@ def round_corners(im, radii):
     return im
 
 
-def shots():
+def out_path(name):
+    """'reel/x.webp' goes to img/reel; a bare name to img/shots."""
+    return 'img/' + name if '/' in name else 'img/shots/' + name
+
+
+def shots(only=None):
     for name, (src, width, crop) in SOURCES.items():
+        if only and name not in only:
+            continue
         im = Image.open(src).convert('RGB')
         # Already a web file at the right size: copy it rather than
         # re-encode, which would only lose quality.
         if src.endswith('.webp') and im.size[0] == width and not crop and name not in CORNERS:
-            shutil.copyfile(src, 'img/shots/' + name)
+            shutil.copyfile(src, out_path(name))
             print('shot   %-30s %dx%d  copied from %s' % (name, im.size[0], im.size[1], os.path.basename(src)))
             continue
         if crop:
@@ -147,11 +199,18 @@ def shots():
         if name in CORNERS:
             sw, sh, radii = CORNERS[name]
             im = round_corners(im, [r * width / sw for r in radii])
-        im.save('img/shots/' + name, 'WEBP', quality=84, alpha_quality=100, method=6)
+        im.save(out_path(name), 'WEBP', quality=84, alpha_quality=100, method=6)
         print('shot   %-30s %dx%d  from %s%s' % (name, width, height, os.path.basename(src),
                                                   '  (corners cut)' if name in CORNERS else ''))
 
 
 if __name__ == '__main__':
-    frames()
-    shots()
+    # Name one or more outputs to build just those screenshots (no frames):
+    #   python3 tools/build-hero-assets.py reel/reel-duo-rose-yoga.webp
+    wanted = sys.argv[1:]
+    unknown = [w for w in wanted if w not in SOURCES]
+    if unknown:
+        sys.exit('not in SOURCES: ' + ', '.join(unknown))
+    if not wanted:
+        frames()
+    shots(wanted or None)

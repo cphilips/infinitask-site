@@ -375,6 +375,10 @@ p:last-child { margin-bottom: 0; }
   position: relative;
   min-height: var(--nav-pill-h);
   box-sizing: border-box;
+}
+/* The glass itself. The start-screen tour's Play and arrow buttons wear it
+   too (Craig, 2026-11-17), so it is written once for all of them. */
+.nav__pill, .tour__pause, .tour__arrow {
   background:
     /* two soft blooms caught in the upper curve, where the rim peaks */
     radial-gradient(58% 150% at 16% -18%,
@@ -406,7 +410,7 @@ p:last-child { margin-bottom: 0; }
    follows the shape instead of pinching into a circle. The blur here lands ON
    TOP of the pane's own, so the rim ends up at roughly 22px against 7px in the
    middle: a gradient of thickness across the pane, which is what a lens is. */
-.nav__pill::after {
+.nav__pill::after, .tour__pause::after, .tour__arrow::after {
   content: '';
   position: absolute; inset: 0;
   border-radius: inherit;
@@ -420,10 +424,10 @@ p:last-child { margin-bottom: 0; }
 }
 
 /* Anything inside a glass pill has to clear the same two layers. */
-.nav__pill > * { position: relative; z-index: 2; }
+.nav__pill > *, .tour__pause > *, .tour__arrow > * { position: relative; z-index: 2; }
 
 /* the specular rim, above the lens layer */
-.nav__pill::before {
+.nav__pill::before, .tour__pause::before, .tour__arrow::before {
   content: '';
   position: absolute; inset: 0; z-index: 1;
   border-radius: inherit;
@@ -434,16 +438,17 @@ p:last-child { margin-bottom: 0; }
      both upper shoulders, 239 top and bottom centre, and 208 on the lower
      flanks. The peaks sit near 75 and 285 degrees rather than the reference's
      69 and 291, because this pill is wider and a wider pill pushes its
-     shoulders toward the horizontal. */
+     shoulders toward the horizontal. --rim-peak moves them: the tour's round
+     buttons set it to 45deg, where a circle's shoulders are. */
   background: conic-gradient(from 0deg at 50% 50%,
     color-mix(in srgb, var(--glass-rim) 58%, transparent) 0deg,
-    color-mix(in srgb, var(--glass-rim) 95%, transparent) 75deg,
-    color-mix(in srgb, var(--glass-rim) 22%, transparent) 95deg,
+    color-mix(in srgb, var(--glass-rim) 95%, transparent) var(--rim-peak, 75deg),
+    color-mix(in srgb, var(--glass-rim) 22%, transparent) calc(var(--rim-peak, 75deg) + 20deg),
     color-mix(in srgb, var(--glass-rim) 12%, transparent) 130deg,
     color-mix(in srgb, var(--glass-rim) 58%, transparent) 180deg,
     color-mix(in srgb, var(--glass-rim) 12%, transparent) 230deg,
-    color-mix(in srgb, var(--glass-rim) 24%, transparent) 265deg,
-    color-mix(in srgb, var(--glass-rim) 95%, transparent) 285deg,
+    color-mix(in srgb, var(--glass-rim) 24%, transparent) calc(340deg - var(--rim-peak, 75deg)),
+    color-mix(in srgb, var(--glass-rim) 95%, transparent) calc(360deg - var(--rim-peak, 75deg)),
     color-mix(in srgb, var(--glass-rim) 58%, transparent) 360deg);
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
           mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -452,8 +457,8 @@ p:last-child { margin-bottom: 0; }
   pointer-events: none;
 }
 @supports not ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
-  .nav__pill { border: 1px solid color-mix(in srgb, var(--glass-rim) 55%, transparent); }
-  .nav__pill::before { display: none; }
+  .nav__pill, .tour__pause, .tour__arrow { border: 1px solid color-mix(in srgb, var(--glass-rim) 55%, transparent); }
+  .nav__pill::before, .tour__pause::before, .tour__arrow::before { display: none; }
 }
 
 .nav__home {
@@ -1023,10 +1028,13 @@ body.has-bottom-nav {
 .tour__dev--pad-land   { --h: 67; }
 
 /* ---------------- progress, pause and arrows
-   As wide as a card, so the arrows end on the card's right edge. */
+   As wide as a card, and inset 40px from its edges at both ends (Craig,
+   2026-11-17), so the bar and the arrows sit inside the card's corners
+   rather than flush with them. Less on a phone (see the 699px block). */
 .tour__controls {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   width: var(--card-w);
+  padding-inline: 40px;
   margin: clamp(1rem, min(3.2cqw, 4svh), 3.9rem) 0 0 var(--edge);
 }
 html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
@@ -1040,12 +1048,12 @@ html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
 .tour__bar {
   position: relative; flex: none;
   width: clamp(120px, calc(var(--card-w) * .39), 568px);
-  height: clamp(10px, 1.35cqw, 26px);
+  height: 6px;                    /* Craig, 2026-11-17: the fill is its full height */
   border-radius: 999px;
-  background: #D7D7E3;
+  background: #D0D1DD;            /* the track in Craig's reference */
 }
 .tour__fill-clip {
-  position: absolute; inset: clamp(2px, .2cqw, 4px);
+  position: absolute; inset: 0;
   border-radius: 999px; overflow: hidden;
 }
 .tour__fill {
@@ -1063,9 +1071,9 @@ html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
   to   { transform: translateX(calc((var(--to, .3334) - 1) * 100%)); }
 }
 /* Three invisible buttons over the bar's thirds: click a third to jump to
-   that card. Taller than the bar so they are a fair target on a phone. */
+   that card. Much taller than the 6px bar so they are a fair target. */
 .tour__seg {
-  position: absolute; top: -10px; bottom: -10px;
+  position: absolute; top: -14px; bottom: -14px;
   width: calc(100% / 3);
   padding: 0; border: 0; background: none; cursor: pointer;
   border-radius: 999px;
@@ -1075,49 +1083,50 @@ html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
 .tour__seg:nth-of-type(3) { left: calc(100% / 3 * 2); }
 .tour__seg:focus-visible { outline: 2px solid var(--blue); outline-offset: -6px; }
 
+/* All three are 44px and wear the nav's glass (see .nav__pill), which brings
+   their fill, rim and shadow. The icons are lines drawn on a 44-unit grid, so
+   a unit is a pixel. Measured off Craig's reference (2026-11-17): chevrons 40%
+   of the button's height, the pause's two lines as tall and 7px apart, all
+   2px strokes in #60637D. */
 .tour__pause, .tour__arrow {
+  position: relative;             /* holds the glass's rim and lens layers */
   display: grid; place-items: center; flex: none;
-  padding: 0; border: 0; border-radius: 50%;
-  background: #F9F9FB; color: #7D7F96;
-  box-shadow: 0 1px 2px rgba(14, 16, 30, .06), 0 6px 18px rgba(14, 16, 30, .08);
+  width: 44px; height: 44px;
+  padding: 0; border-radius: 50%;
+  color: #60637D;
+  --rim-peak: 45deg;              /* a circle's shoulders, see .nav__pill::before */
   cursor: pointer;
-  transition: transform .15s ease, box-shadow .15s ease, color .15s ease;
+  transition: transform .15s ease, color .15s ease;
 }
-.tour__pause:hover, .tour__arrow:hover {
-  color: #3E4060; transform: translateY(-1px);
-  box-shadow: 0 1px 2px rgba(14, 16, 30, .06), 0 10px 24px rgba(14, 16, 30, .12);
-}
+.tour__pause svg, .tour__arrow svg { width: 100%; height: 100%; }
+.tour__pause:hover, .tour__arrow:hover { color: #3E4060; transform: translateY(-1px); }
 .tour__pause:active, .tour__arrow:active { transform: scale(.96); }
 .tour__pause:focus-visible, .tour__arrow:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
 
 /* The pause button is not in the mock. It is here because anything that moves
    on its own for more than five seconds needs a way to stop it (WCAG 2.2.2),
    and Apple's gallery carries one too. */
-.tour__pause { width: clamp(32px, 2.3cqw, 44px); height: clamp(32px, 2.3cqw, 44px); }
-.tour__pause svg { width: 46%; height: 46%; }
 .tour__icon-play { display: none; }
 .tour.is-paused .tour__icon-play { display: block; }
 .tour.is-paused .tour__icon-pause { display: none; }
 @media (prefers-reduced-motion: reduce) { .tour__pause { display: none; } }   /* never plays */
 
 .tour__arrows { display: flex; gap: clamp(.6rem, 2.4cqw, 3.3rem); }
-.tour__arrow { width: clamp(42px, 3.32cqw, 64px); height: clamp(42px, 3.32cqw, 64px); }
-.tour__arrow svg { width: 42%; height: 42%; }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .tour__bar { background: #33364F; }
   :root:not([data-theme='light']) .tour__fill { background: #D9DBEC; }
   :root:not([data-theme='light']) .tour__pause,
-  :root:not([data-theme='light']) .tour__arrow { background: var(--card-bg); color: #A9ACC8; box-shadow: none; }
+  :root:not([data-theme='light']) .tour__arrow { color: #A9ACC8; }
   :root:not([data-theme='light']) .tour__pause:hover,
-  :root:not([data-theme='light']) .tour__arrow:hover { color: #FFFFFF; box-shadow: none; }
+  :root:not([data-theme='light']) .tour__arrow:hover { color: #FFFFFF; }
 }
 :root[data-theme='dark'] .tour__bar { background: #33364F; }
 :root[data-theme='dark'] .tour__fill { background: #D9DBEC; }
 :root[data-theme='dark'] .tour__pause,
-:root[data-theme='dark'] .tour__arrow { background: var(--card-bg); color: #A9ACC8; box-shadow: none; }
+:root[data-theme='dark'] .tour__arrow { color: #A9ACC8; }
 :root[data-theme='dark'] .tour__pause:hover,
-:root[data-theme='dark'] .tour__arrow:hover { color: #FFFFFF; box-shadow: none; }
+:root[data-theme='dark'] .tour__arrow:hover { color: #FFFFFF; }
 
 /* ---------------- narrower windows
    A tablet keeps the row but gives the cards more height, so the devices
@@ -1135,6 +1144,7 @@ html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
   .tour__stage { top: calc(var(--u) * 25); bottom: calc(var(--u) * 10); }
   .tour { --dev-scale: .92; }     /* the stage is shorter under the taller copy */
   .tour__note { left: calc(var(--u) * 7.2); right: auto; }
+  .tour__controls { padding-inline: 8px; }
   /* The icon and wordmark at the sizes phones had before Craig's 64 / 42. */
   .start__head { --brand-icon: 52px; --brand-word-h: calc(150px * 170 / 900); }
 }
@@ -1367,7 +1377,7 @@ html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
    The folded Duo's screen corners differ, nearly square on the hinge side
    and round on the other, so --sr is the small one and the bezel rounds the
    rest; --br is the large one, so the body never pokes past the bezel. */
-.tour__dev--duo-folded {
+.tour__dev--duo-folded, .device--duo-folded {
   --frame: url('../img/frames/duo-folded.webp');
   --fw: 1083; --fh: 1506;
   --bx: 11; --by: 24; --bw: 1042; --bh: 1458; --br: 150;
@@ -1384,7 +1394,7 @@ html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
    left its far corners poking out past the bezel, so it gets four, each as a
    share of its own axis (screen 965 x 1400 upright). Turned clockwise, the
    hinge side becomes the top. */
-.tour__dev.tour__dev--duo-folded > img {
+.tour__dev.tour__dev--duo-folded > img, .device.device--duo-folded > img {
   border-radius:
     calc(12 / 965 * 100%) calc(120 / 965 * 100%) calc(120 / 965 * 100%) calc(12 / 965 * 100%) /
     calc(12 / 1400 * 100%) calc(120 / 1400 * 100%) calc(120 / 1400 * 100%) calc(12 / 1400 * 100%);
@@ -1819,6 +1829,7 @@ html:not(.js) .tour__controls { display: none; }   /* nothing to drive them */
   display: grid; gap: 1rem;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 }
+
 .grid-tiles {
   display: grid; gap: .75rem;
   grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
@@ -2478,7 +2489,8 @@ html:not(.js) .unfold { margin-block: clamp(2.5rem, 5vw, 3.5rem) 0; }
 /* The reel uses the site's own device frame so it matches every other phone on
    the page, rather than three differently-framed exports. */
 .device--reel {
-  width: clamp(168px, 22vw, 232px);
+  --reel-w: clamp(168px, 22vw, 232px);
+  width: var(--reel-w);
   margin-inline: 0;
   /* --shadow-device is built for a 300px device and throws 124px below it,
      which the reel's overflow clip cut clean off. Keep the bezel's inset rims,
@@ -2490,6 +2502,10 @@ html:not(.js) .unfold { margin-block: clamp(2.5rem, 5vw, 3.5rem) 0; }
     0 3px 8px rgba(14, 16, 30, .12),
     0 12px 28px rgba(14, 16, 30, .18);
 }
+/* The folded Duos in the reel (Craig, 2026-11-15) stand as tall as the
+   iPhones: an iPhone body is --reel-w x 1973/942 tall, and a folded Duo body
+   is 1042/1458 as wide as it is tall. */
+.device--reel.device--duo-folded { width: calc(var(--reel-w) * 1973 / 942 * 1042 / 1458); }
 @keyframes marquee-drift { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 
 /* Pause on hover, but only where hovering is a real thing. On a touch screen

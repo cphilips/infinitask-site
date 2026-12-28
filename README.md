@@ -1,19 +1,22 @@
 # InfiniTask website
 
-Three static pages. No build step, no npm, no framework. Open `index.html` in a
-browser and it works.
+> **The new design is the main site (December 2026).** The previous design is kept
+> whole in `old/`, with its own CSS, JS, images and README, and is published at
+> `/old/`. It asks search engines to skip it. Don't build on it: change the pages here.
+
+Three static pages. No build step, no npm, no framework.
 
 ```
-index.html      landing page
-support.html    17 help articles + contact  (your App Store Support URL)
-privacy.html    privacy policy              (your App Store Privacy Policy URL)
-css/site.css    every token and every layout rule
-js/site.js      nav blur, reveal on scroll, support filter, signup form
-fonts/          self-hosted Nunito (SIL OFL) so nothing is fetched from Google
-img/logo/       wordmark-white.png — used as a CSS mask for the logo (see below)
-img/icon/       app icon and favicons
-img/art/        Pro hero illustrations and feature icons from Assets.xcassets
-img/shots/      app screenshots, resized to 620px wide for the web
+index.html              landing page
+support.html            help articles + contact     (your App Store Support URL)
+privacy.html            privacy policy              (your App Store Privacy Policy URL)
+css/new.css             every token and every layout rule
+js/new.js               menu, themes, Pro windows, support search, sign-up form
+js/infinity-light.js    the Infinity theme's moving light, from the app's ProLight.swift
+fonts/                  self-hosted Nunito and Hanken Grotesk (SIL OFL), nothing from Google
+img/                    icons, artwork, device frames and app screenshots
+tools/render-light.py   draws the hero and Pro light artwork
+old/                    the previous design
 ```
 
 Full-resolution screenshots (1206 × 2622, straight off the iPhone 17 Pro
@@ -47,9 +50,9 @@ better over `http://` than `file://`.
 ## Before it goes live
 
 1. **Set the email address.** `support@infinitask.app` appears in
-   `index.html`, `support.html`, `privacy.html` and `js/site.js`. Change it
+   `index.html`, `support.html`, `privacy.html` and `js/new.js`. Change it
    everywhere, or set up that address.
-2. **Wire up the signup form.** Open `js/site.js` and put your endpoint in
+2. **Wire up the signup form.** Open `js/new.js` and put your endpoint in
    `SIGNUP_ENDPOINT` at the top. [Formspree](https://formspree.io) or
    [Buttondown](https://buttondown.email) both work with no backend. Left
    empty, the form falls back to opening the visitor's email app, so the page
@@ -57,7 +60,7 @@ better over `http://` than `file://`.
 3. **Swap the launch CTAs.** When the app ships, three things point at the
    `#get` section instead of the App Store, because there is nothing to link
    to yet:
-   - the **Get** button in the nav — `nav__cta` in all three pages
+   - the **Get InfiniTask** button in the bar, `btn--bar` in all three pages
    - the hero's "Coming soon to the App Store" button in `index.html`
    - the **Coming soon** badge on the platform card in `index.html`
 
@@ -155,22 +158,9 @@ both once they are live.
 
 ## A note on caching
 
-`index.html`, `support.html` and `privacy.html` load the CSS and JS with a
-version query, e.g. `css/site.css?v=202609241708`. **Bump that stamp whenever
-you change `site.css` or `site.js`**, or browsers will keep serving the old
-copy. Any new number works; the date and time is just a convention.
-
-```bash
-cd ~/infinitask-site && python3 - <<'EOF'
-import re, glob, datetime
-s = datetime.datetime.now().strftime('%Y%m%d%H%M')
-for p in ['index.html','support.html','privacy.html']:
-    t = open(p).read()
-    t = re.sub(r'(site\.(?:css|js))\?v=\d+', r'\1?v=' + s, t)
-    open(p,'w').write(t)
-print('stamped', s)
-EOF
-```
+The three pages load the CSS and JS with a version on the end, e.g.
+`css/new.css?v=20261227n`. **Change it in all three pages whenever you edit a CSS or
+JS file**, or browsers will keep serving the old copy. Any new value works.
 
 Without this, a CSS change can look like it did not work at all. It cost us
 several rounds of confusion before it was added.
@@ -179,28 +169,14 @@ several rounds of confusion before it was added.
 
 ## How the design system works
 
-`css/site.css` is a direct port of
-`../Xcode Project InfiniTask/InfiniTask/Theme.swift`. Colours, radii, shadows,
-the type scale and the layout widths all come from there, so the site and the
-app stay in step. **If a token changes, change it in `Theme.swift` first, then
-mirror it here.** The file notes which Swift symbol each block came from.
+The colours in `css/new.css` come from the app's `Theme.swift`. **If a token changes,
+change it there first, then mirror it here.**
 
-Two things worth knowing:
-
-- **Type.** Every style in the app is SF Rounded. The CSS asks for
-  `ui-rounded` first, which resolves to real SF Pro Rounded in Safari and
-  Chrome on Apple hardware. Nunito is the self-hosted fallback for Windows and
-  Android.
-- **The logo.** `Logomark-white` is flat white with an alpha channel, so it is
-  applied as a **CSS mask** and painted with `currentColor` rather than being
-  dropped in as an `<img>`. That is what lets it switch colour: white over the
-  gradient hero, `--text-1` once the nav sticks or on any solid-nav page, which
-  resolves to `#1C1C1C` in light and `#F0F0F5` in dark. To restyle it, change
-  the `color` on `.nav__word`, `.hero__wordmark` or `.footer__brand span`; the
-  artwork follows. The hero uses the same asset at a larger size, under the
-  app icon.
-  The word "InfiniTask" stays in the markup for screen readers, copy-paste and
-  as the fallback if a browser has no mask support.
+- **Type.** Body text asks for `ui-rounded` first, which is SF Pro Rounded on Apple
+  devices, with Nunito as the fallback. Headings use Hanken Grotesk: light for the two
+  largest sizes, medium for smaller ones.
+- **The logo.** The app's `Logomark-white` is used as a **CSS mask** (`.wordmark`) and
+  painted with `currentColor`, so it turns dark or white to suit what's behind it.
 - **Folder colours** use the names customers see, not the enum cases. In the
   code `teal` renders as "Green", `blurple` as "Lavender", `gold` as
   "Manilla", `black` as "Orange", `slate` as "Grey" and `cyan` as "Teal".
@@ -211,15 +187,9 @@ Light and dark both follow the visitor's system setting automatically.
 
 ## Known gaps
 
-- **`img/logo/wordmark.png` and `img/logo/logomark.png` are unused.** They were
-  copied over early on and left in place rather than deleted. Safe to remove;
-  the originals live in `Assets.xcassets`.
 - **No SVG logo exists anywhere in the project.** `wordmark-white.png` is a
   900 × 170 raster. It is sharp enough for the sizes used here, but an SVG cut
   from `InfiniTask III.sketch` would be better, and would drop straight into
   the same mask rules.
-- **No iPhone Duo screenshots.** `simctl` returns pure black for the Duo's
-  inner display, and the app rendered blank on its outer display in testing.
-  Those shots need capturing by hand.
 - **Testimonials and press quotes are deliberately absent.** The app has not
   shipped, so there is nothing true to put there yet.

@@ -1,785 +1,425 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>InfiniTask — Gorgeous task management for everyone</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>InfiniTask: Gorgeous task management for everyone</title>
 <meta name="description" content="Most task apps make you choose between beautiful and simple. InfiniTask doesn't. Coming soon to the App Store. One purchase, no subscription.">
-<link rel="icon" href="img/icon/favicon-32.png" sizes="32x32">
-<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
-<!-- Split by scheme. One flat purple meant the chrome matched neither the
-     light page nor the dark one, and on iOS the status bar sits directly on
-     top of the page as the address bar minimises. These are --app-bg, so it
-     meets the page ground wherever the reader has scrolled to. -->
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#E8EBF2">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1E2030">
-<meta property="og:title" content="InfiniTask — Gorgeous task management for everyone">
+<meta property="og:title" content="InfiniTask: Gorgeous task management for everyone">
 <meta property="og:description" content="Meticulously crafted to let you just get things done.">
-<meta property="og:image" content="img/icon/icon-512.png">
+<meta property="og:image" content="https://cphilips.github.io/infinitask-site/img/icon/icon-512.png">
 <meta property="og:type" content="website">
-<script>document.documentElement.className += ' js';</script>
-<link rel="stylesheet" href="css/site.css?v=20261115181500">
+<link rel="icon" type="image/png" href="img/icon/favicon-32.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<meta name="theme-color" content="#0B0C14">
+<script>document.documentElement.className = 'js';</script>
+<link rel="preload" href="fonts/hanken-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/new.css?v=20261227n">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 
-<div class="veil" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
-
-<header class="nav nav--reveal" id="nav">
-  <!-- Brand pill, top left: wide windows only, and only once you have
-       scrolled (see .nav__brand in site.css). -->
-  <a class="nav__brand nav__pill" href="#top" aria-label="InfiniTask home">
-    <img class="nav__mark" src="img/icon/app-icon.webp" alt="" width="460" height="460">
-    <span class="nav__word">InfiniTask</span>
-  </a>
-  <nav class="nav__links nav__pill" aria-label="Main">
-    <a class="nav__home" href="#top" aria-label="Home" title="Home"><svg viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2.7 9.1 10 3.1l7.3 6M4.7 7.7v8.1c0 .5.4.9.9.9h8.8c.5 0 .9-.4.9-.9V7.7" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <a href="#features">Features</a>
-    <a href="#duo">Duo</a>
-    <a href="#pro">Pro</a>
-    <a href="support.html">Support</a>
-      <a class="nav__cta" href="#get">Get</a>
-  </nav>
+<header class="bar" id="bar">
+  <div class="wrap bar__row">
+    <a class="bar__brand" href="#top" aria-label="InfiniTask home">
+      <img src="img/icon/app-icon.webp" alt="" width="460" height="460"><span class="wordmark" aria-hidden="true"></span>
+    </a>
+    <nav class="bar__links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pro">Pro</a>
+      <a href="#devices">Devices</a>
+      <a href="#pricing">Pricing</a>
+      <a href="support.html">Support</a>
+    </nav>
+    <a class="btn btn--bar" href="#get">Get InfiniTask</a>
+    <details class="menu" id="menu">
+      <summary aria-label="Menu"></summary>
+      <nav aria-label="Menu"><a href="#features">Features</a><a href="#pro">Pro</a><a href="#devices">Devices</a><a href="#pricing">Pricing</a><a href="support.html">Support</a></nav>
+    </details>
+  </div>
 </header>
 
-<main>
+<main id="main">
 
-  <!-- ============================================ start
-       The first screen, laid out from Craig's mock (2026-11-15) and modelled
-       on apple.com/iphone: the brand and two buttons across the top, then a
-       row of three cards, one per device, that moves along on a timer. The
-       progress bar bottom left fills across all three; the arrows bottom right
-       step through them. Without JS the row still scrolls and swipes.
-       The purple that used to rise from the foot of this section as you
-       scrolled was taken out (Craig, 2026-11-15). -->
-  <section class="start" id="top" data-veil="#E8EBF2">
-    <div class="start__head">
-      <div class="start__brand">
-        <img class="start__icon" src="img/icon/app-icon.webp" alt="" width="460" height="460" loading="eager">
-        <div class="start__names">
-          <h1 class="start__wordmark">InfiniTask</h1>
-          <p class="start__sub">Gorgeous task management for everyone</p>
-        </div>
+<!-- ================================================== hero -->
+<section class="hero" id="top" data-dark>
+  <div class="hero__light" aria-hidden="true"></div>
+  <div class="wrap hero__copy">
+    <h1>Gorgeous task management for&nbsp;everyone.</h1>
+    <div class="hero__side">
+      <p>Most task apps make you choose between beautiful and simple. InfiniTask doesn't. Every detail's been considered, so all you have to do is open it and go.</p>
+      <div class="hero__cta">
+        <img src="img/badge/download-on-the-app-store-white.svg" alt="Download on the App Store, coming soon" width="150" height="50">
+        <a class="link" href="#get">Tell me when it's ready</a>
       </div>
-
-      <p class="start__actions">
-        <!-- Apple's App Store badge in place of the black button, greyed out
-             and not a link until launch, for App Store submission (Craig,
-             2026-11-15). At launch, make the span an <a> to the listing and
-             drop start__store--soon. The black badge shows on a light page and
-             the white one on a dark page, as the black button did. -->
-        <span class="start__store start__store--soon">
-          <img class="start__store-light" src="img/badge/download-on-the-app-store.svg"
-               alt="Download on the App Store, coming soon" width="120" height="40">
-          <img class="start__store-dark" src="img/badge/download-on-the-app-store-white.svg"
-               alt="Download on the App Store, coming soon" width="120" height="40">
-        </span>
-        <a class="start__cta start__cta--more" href="#point">Learn more</a>
-      </p>
+      <p class="fine">Coming soon to iPhone, iPhone Duo and iPad.</p>
     </div>
+  </div>
+  <div class="wrap stage">
+    <div class="dev dev--pad"><img src="img/shots/ipad-today-dark.webp" alt="Today on iPad in the Dark theme, with the week's dates, recent Activity and QuickStats side by side." width="2000" height="1500"></div>
+    <div class="dev dev--duo-folded"><img src="img/shots/duo-folded-today-dark.webp" alt="Today on a folded iPhone Duo." width="800" height="1164"></div>
+    <div class="dev"><img src="img/shots/projects-dark.webp" alt="The Projects screen on iPhone, with coloured folders for To Do and the Great Ocean Road Trip." width="900" height="1957"></div>
+  </div>
+  <p class="wrap fine stage__note">QuickStats and folder colours come with <a href="#pro">Pro</a>.</p>
+</section>
 
-    <div class="tour" role="region" aria-roledescription="carousel" aria-label="InfiniTask on iPhone Duo, iPhone and iPad">
-      <div class="tour__track" id="tour-track" aria-live="off">
-
-        <article class="tour__card tour__card--duo" role="group" aria-roledescription="slide" aria-label="1 of 3: iPhone Duo">
-          <div class="tour__copy">
-            <h2 class="tour__title">Duo Done.</h2>
-            <p class="tour__sub">Ready for day uno. And Duo.</p>
-          </div>
-          <div class="tour__stage">
-            <div class="tour__dev tour__dev--duo-folded">
-              <img src="img/shots/50-hero-duo-folded.webp" alt="InfiniTask on a folded iPhone Duo, showing the Product Launch Project over a photo of dune grass." width="900" height="1306" loading="eager">
-            </div>
-            <div class="tour__dev tour__dev--duo-land">
-              <img src="img/shots/51-hero-duo-folded-land.webp" alt="A folded iPhone Duo on its side, showing the Task Plant the tomato seedlings with its Tags." width="1300" height="896" loading="eager">
-            </div>
-            <div class="tour__dev tour__dev--duo">
-              <img src="img/shots/42-start-duo.webp" alt="InfiniTask on an opened iPhone Duo, showing Today with Activity on the left and QuickStats on the right." width="2000" height="1407" loading="eager">
-            </div>
-          </div>
-          <p class="tour__note">Customisation requires a one-time PRO purchase. <a href="#pro">Learn more</a></p>
-        </article>
-
-        <article class="tour__card tour__card--phone" role="group" aria-roledescription="slide" aria-label="2 of 3: iPhone">
-          <div class="tour__copy">
-            <h2 class="tour__title">iPhone ready.</h2>
-            <p class="tour__sub">Your whole day, one tap away.</p>
-          </div>
-          <div class="tour__stage">
-            <div class="tour__dev tour__dev--phone">
-              <img src="img/shots/52-hero-iphone-projects.webp" alt="The Projects screen on iPhone, with recently created Stacks and Tasks above a folder for each Project." width="920" height="2000" loading="lazy">
-            </div>
-            <div class="tour__dev tour__dev--phone">
-              <img src="img/shots/53-hero-iphone-notebooks.webp" alt="The Notebooks library on iPhone in the Moon Grey theme, with recently created Notes above each Notebook's cover." width="920" height="2000" loading="lazy">
-            </div>
-            <div class="tour__dev tour__dev--phone">
-              <img src="img/shots/54-hero-iphone-journal.webp" alt="The Travel Journal Notebook on iPhone, its blue cover over a beach photo, with Notes from the bay and a Kyoto wish list." width="920" height="2000" loading="lazy">
-            </div>
-            <div class="tour__dev tour__dev--phone">
-              <img src="img/shots/55-hero-iphone-add-things.webp" alt="The Add Things sheet on iPhone, offering a Due Date, Attachments, an Audio Note, a Location, a Website, a Timeframe, a Reminder and a Timer." width="920" height="2000" loading="lazy">
-            </div>
-          </div>
-          <p class="tour__note">Customisation requires a one-time PRO purchase. <a href="#pro">Learn more</a></p>
-        </article>
-
-        <article class="tour__card tour__card--pad" role="group" aria-roledescription="slide" aria-label="3 of 3: iPad">
-          <div class="tour__copy">
-            <h2 class="tour__title">Big screen, check.</h2>
-            <p class="tour__sub">Available on iPad, wherever you go.</p>
-          </div>
-          <div class="tour__stage">
-            <div class="tour__dev tour__dev--pad">
-              <img src="img/shots/40-start-ipad.webp" alt="InfiniTask on iPad in the Moon Grey theme, showing the Home Renovation Project with its Tasks and recent attachments under a waterfall photo." width="1379" height="2000" loading="lazy">
-            </div>
-            <div class="tour__dev tour__dev--pad-land">
-              <img src="img/shots/56-hero-ipad-land.webp" alt="Today on iPad in landscape, with recent Activity on the left and QuickStats on the right." width="2000" height="1500" loading="lazy">
-            </div>
-          </div>
-          <p class="tour__note">Customisation requires a one-time PRO purchase. <a href="#pro">Learn more</a></p>
-        </article>
-
-      </div>
-
-      <div class="tour__controls">
-        <div class="tour__time">
-          <div class="tour__bar">
-            <span class="tour__fill-clip" aria-hidden="true"><i class="tour__fill"></i></span>
-            <button class="tour__seg" type="button" data-go="0" aria-controls="tour-track" aria-label="Show iPhone Duo" aria-current="true"></button>
-            <button class="tour__seg" type="button" data-go="1" aria-controls="tour-track" aria-label="Show iPhone"></button>
-            <button class="tour__seg" type="button" data-go="2" aria-controls="tour-track" aria-label="Show iPad"></button>
-          </div>
-          <button class="tour__pause" type="button" aria-controls="tour-track" aria-label="Pause the tour">
-            <svg class="tour__icon-pause" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><rect x="5.2" y="4" width="3.2" height="12" rx="1.1" fill="currentColor"/><rect x="11.6" y="4" width="3.2" height="12" rx="1.1" fill="currentColor"/></svg>
-            <svg class="tour__icon-play" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.6 4.6c0-.9 1-1.4 1.7-.9l7.3 4.9c.7.4.7 1.4 0 1.8l-7.3 4.9c-.7.5-1.7 0-1.7-.9z" fill="currentColor"/></svg>
-          </button>
-        </div>
-        <div class="tour__arrows">
-          <button class="tour__arrow tour__arrow--prev" type="button" aria-controls="tour-track" aria-label="Previous">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.6 5.4 8 12l6.6 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <button class="tour__arrow tour__arrow--next" type="button" aria-controls="tour-track" aria-label="Next">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9.4 5.4 16 12l-6.6 6.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================================ thesis -->
-  <section class="band band--bridge" id="point" data-veil="#6657DE">
-    <div class="wrap wrap--reading center reveal">
-      <img class="brand-logo" src="img/icon/app-icon.webp" alt="" width="460" height="460" loading="lazy">
-      <p class="section-label">The whole point</p>
+<!-- ================================================== themes -->
+<section class="sec" id="themes">
+  <div class="wrap">
+    <div class="intro rise">
       <h2>Beautiful and simple.</h2>
-      <p class="lede">Every detail's been considered, every interaction smoothed, so all you have to do is open it and go.</p>
-      <p class="lede">The whole core app is free. PRO is a one-time purchase for those who fancy a little extra spice.</p>
-
-      <ul class="pillars">
-        <li class="pillar">
-          <span class="pillar__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M4 12.5l4.5 4.5L20 6"/></svg>
-          </span>
-          <span class="pillar__label">One swipe,<br>sorted</span>
-        </li>
-        <li class="pillar">
-          <span class="pillar__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M3 7.5A1.5 1.5 0 014.5 6h4l2 2.5h7A1.5 1.5 0 0119 10v7a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 013 17z"/></svg>
-          </span>
-          <span class="pillar__label">Somewhere for<br>everything</span>
-        </li>
-        <li class="pillar">
-          <span class="pillar__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M20 14.3A8.2 8.2 0 019.7 4 8.5 8.5 0 1020 14.3z"/></svg>
-          </span>
-          <span class="pillar__label">Looks great,<br>day or night</span>
-        </li>
-        <li class="pillar">
-          <span class="pillar__icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" d="M6.5 10V7.5a5.5 5.5 0 0111 0V10M5.5 10h13a1 1 0 011 1v8a1 1 0 01-1 1h-13a1 1 0 01-1-1v-8a1 1 0 011-1z"/></svg>
-          </span>
-          <span class="pillar__label">Nothing leaves<br>your phone</span>
-        </li>
-      </ul>
+      <p>Light and Dark are yours from the start. With Pro, there's a look for every mood. Go on, try them on.</p>
     </div>
-  </section>
+    <div class="looks rise" id="looks" data-look="light">
+      <canvas class="looks__light" data-light="stage" aria-hidden="true"></canvas>
+      <div class="looks__row">
+        <button type="button" data-look="matcha" tabindex="-1"><span class="dev"><img src="img/shots/today-matcha.webp" alt="" width="860" height="1870" loading="lazy"></span></button>
+        <button type="button" data-look="rose" tabindex="-1"><span class="dev"><img src="img/shots/today-rose.webp" alt="" width="860" height="1870" loading="lazy"></span></button>
+        <button type="button" data-look="taupe" tabindex="-1"><span class="dev"><img src="img/shots/today-taupe.webp" alt="" width="860" height="1870" loading="lazy"></span></button>
+        <button type="button" data-look="light" tabindex="-1"><span class="dev"><img src="img/shots/today-light.webp" alt="Today in the chosen theme, with the week's dates, 15 Tasks due and QuickStats." width="860" height="1870" loading="lazy"></span></button>
+        <button type="button" data-look="dark" tabindex="-1"><span class="dev"><img src="img/shots/today-dark.webp" alt="" width="860" height="1870" loading="lazy"></span></button>
+        <button type="button" data-look="grey" tabindex="-1"><span class="dev"><img src="img/shots/today-grey.webp" alt="" width="860" height="1870" loading="lazy"></span></button>
+        <button type="button" data-look="black" tabindex="-1"><span class="dev"><img src="img/shots/today-black.webp" alt="" width="860" height="1870" loading="lazy"></span></button>
+        <button type="button" data-look="infinity" tabindex="-1"><span class="dev dev--infinity"><canvas data-light="phone" aria-hidden="true"></canvas><img src="img/shots/today-infinity.webp" alt="" width="860" height="1870" loading="lazy"></span></button>
+      </div>
+      <div class="looks__bar" role="radiogroup" aria-label="Theme">
+        <button type="button" role="radio" data-pick="matcha" data-name="Matcha" data-pro aria-label="Matcha, Pro"></button>
+        <button type="button" role="radio" data-pick="rose" data-name="Rose" data-pro aria-label="Rose, Pro"></button>
+        <button type="button" role="radio" data-pick="taupe" data-name="Taupe" data-pro aria-label="Taupe, Pro"></button>
+        <button type="button" role="radio" data-pick="light" data-name="Light" aria-label="Light"></button>
+        <button type="button" role="radio" data-pick="dark" data-name="Dark" aria-label="Dark"></button>
+        <button type="button" role="radio" data-pick="grey" data-name="Moon Grey" data-pro aria-label="Moon Grey, Pro"></button>
+        <button type="button" role="radio" data-pick="black" data-name="Pure Black" data-pro aria-label="Pure Black, Pro"></button>
+        <button type="button" role="radio" data-pick="infinity" data-name="Infinity" data-pro aria-label="Infinity, Pro"></button>
+        <span class="looks__name" id="lookName" aria-live="polite">Light</span>
+      </div>
+    </div>
+    <div class="three rise">
+      <div><h3>One swipe, sorted</h3><p>See what's done, what's due and what's slipping, without opening a single menu.</p></div>
+      <div><h3>Somewhere for everything</h3><p>When a Task doesn't belong anywhere yet, To Do is where it lands. No filing required.</p></div>
+      <div><h3>Nothing leaves your phone</h3><p>No account to make and no tracking. What you write stays with you.</p></div>
+    </div>
+  </div>
+</section>
 
-  <!-- ============================================ features -->
-  <section class="band band--tint band--edge" id="features">
-    <div class="wrap wrap--wide">
+<!-- ================================================== bento -->
+<section class="sec sec--tight" id="features">
+  <div class="wrap">
+    <div class="intro rise"><h2>As simple or as detailed as&nbsp;you&nbsp;want.</h2></div>
 
-      <div class="capture">
-        <div class="capture__sky">
-          <div class="capture__intro">
-            <p class="section-label">Capture</p>
-            <h3>Add Tasks quickly, easily and infinitely.</h3>
-            <p class="lede capture__lede">Jot a quick Task, or open it up and add the lot. As simple or as detailed as you want.</p>
+    <div class="bento">
+      <div class="bento__main">
+        <article class="tile tile--projects rise">
+          <div class="tile__copy">
+            <h3>Everything you're working on.</h3>
+            <p>Sort your work into Projects, break them into Stacks, and mark each with any emoji you like. 🎯 🛒 🌱</p>
           </div>
-
-          <a class="pro-note" href="#pro">
-            <span class="pro-note__icon"><img src="img/icon/logo-colour.webp" alt="" width="96" height="92" loading="lazy"></span>
-            <span class="pro-note__text">
-              <b>Learn about PRO features</b>
-              <i>Add colour to your Projects and Notebooks</i>
-            </span>
-            <img class="pro-note__badge" src="img/icon/pro-badge.webp" alt="" width="61" height="24" loading="lazy">
-          </a>
-
-          <div class="addthings">
-            <p class="section-label addthings__label">Add Things</p>
-            <ul class="addthings__grid">
-              <li><button type="button" class="addthings__tile" data-thing="due"><img src="img/art/feat-due.webp" alt="" width="224" height="224" loading="lazy"><span>Due Date</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="files"><img src="img/art/feat-files.webp" alt="" width="224" height="224" loading="lazy"><span>Attachments</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="location"><img src="img/art/feat-location.webp" alt="" width="224" height="224" loading="lazy"><span>Location</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="website"><img src="img/art/feat-url.webp" alt="" width="224" height="224" loading="lazy"><span>Website</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="timeframe"><img src="img/art/feat-timeframe.webp" alt="" width="224" height="224" loading="lazy"><span>Timeframe</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="tags"><img src="img/art/feat-tags.webp" alt="" width="224" height="224" loading="lazy"><span>Tags</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="reminder"><img src="img/art/feat-reminder.webp" alt="" width="224" height="224" loading="lazy"><span>Reminder</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="timer"><img src="img/art/feat-timer.webp" alt="" width="224" height="224" loading="lazy"><span>Timer</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="checklist"><img src="img/art/feat-checklist.webp" alt="" width="224" height="224" loading="lazy"><span>Checklist</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="linknote"><img src="img/art/feat-linknote.webp" alt="" width="224" height="224" loading="lazy"><span>Link Note</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="importance"><img src="img/art/feat-importance.webp" alt="" width="224" height="224" loading="lazy"><span>Importance</span></button></li>
-              <li><button type="button" class="addthings__tile" data-thing="audionote"><img src="img/art/feat-audionote.webp" alt="" width="224" height="224" loading="lazy"><span>Audio Note</span></button></li>
-            </ul>
+          <div class="tile__phones">
+            <div class="dev"><img src="img/shots/projects-grid.webp" alt="A library of Project folders in teal, gold, green and grey." width="900" height="1957" loading="lazy"></div>
+            <div class="dev"><img src="img/shots/project-road.webp" alt="The Great Ocean Road Trip Project under a photo of a turquoise bay, with Stacks for The Route, Surf Spots and Where We're Staying." width="900" height="1957" loading="lazy"></div>
           </div>
-        </div>
+          <p class="pro-note"><img src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24">Folder colours and Backdrop photos</p>
+        </article>
 
-        <div class="marquee" id="configMarquee">
-          <div class="marquee__track">
-            <figure class="marquee__item"><div class="device device--reel"><img src="img/reel/reel-1-appstore-dark.webp" alt="A Task called “Finish the App Store screenshots”, tagged Urgent, with Importance set to High and an overdue Due Date." width="560" height="1218" loading="lazy"></div></figure>
-            <figure class="marquee__item"><div class="device device--reel"><img src="img/reel/reel-2-flights-light.webp" alt="A Task called “Book the flights”, tagged Urgent and Travel, with a Location in Lisbon." width="560" height="1218" loading="lazy"></div></figure>
-            <figure class="marquee__item"><div class="device device--reel"><img src="img/reel/reel-3-presskit-dark.webp" alt="A Task called “Draft the press kit”, with Importance set to Medium and a Website attached." width="560" height="1218" loading="lazy"></div></figure>
-            <figure class="marquee__item"><div class="device device--reel"><img src="img/reel/reel-4-prototype-light.webp" alt="A Task called “Prototype the swipe actions”, tagged Ideas, with a 45 minute Timer." width="560" height="1218" loading="lazy"></div></figure>
-            <figure class="marquee__item"><div class="device device--reel"><img src="img/reel/reel-5-checklist-dark.webp" alt="The same Task further down, showing a Checklist half ticked off and a 30 minute Timer." width="560" height="1218" loading="lazy"></div></figure>
-            <figure class="marquee__item"><div class="device device--reel"><img src="img/reel/reel-6-location-light.webp" alt="The same Task further down, showing its Location and a 20 minute Timer." width="560" height="1218" loading="lazy"></div></figure>
+        <div class="bento__pair">
+          <article class="tile tile--place rise">
+            <div class="float"><img src="img/shots/card-location.webp" alt="A Task's Location card, with a map of Bells Beach in Torquay." width="1108" height="779" loading="lazy"></div>
+            <div class="tile__copy">
+              <h3>Know where you're headed.</h3>
+              <p>Add a Location to any Task. The map's right there, and directions are a tap away.</p>
+            </div>
+          </article>
+          <article class="tile tile--task rise">
+            <div class="tile__copy">
+              <h3>Jot it down, or add the lot.</h3>
+              <p>Due Dates, Tags, checklists, photos, an Audio Note. Or just a name.</p>
+            </div>
+            <div class="tile__peek"><div class="dev"><img src="img/shots/task-surf.webp" alt="A Task called Surf lesson at Bells, with a Tag, a Due Date and a Location." width="900" height="1957" loading="lazy"></div></div>
+          </article>
+        </div>
+      </div>
+
+      <div class="bento__side">
+        <article class="tile tile--focus rise">
+          <img class="tile__photo" src="img/shots/focus.webp" alt="Focus Mode, with an hour and a half ready to start on Surf lesson at Bells." width="900" height="1957" loading="lazy">
+          <div class="tile__copy">
+            <h3>Sometimes Tasks need&nbsp;Focus.</h3>
+            <p>Set a Timer on a Task and press Play to enter Focus Mode. Pause to take a beat, add more time if you need, and tick it off when it's done.</p>
+            <p class="pro-note"><img src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24">Backdrop photos</p>
           </div>
-        </div>
+        </article>
+        <article class="tile tile--private rise">
+          <svg class="loops" viewBox="20 55 360 190" aria-hidden="true"><path id="loop" d="M200 150C250 60 370 60 370 150S250 240 200 150 30 60 30 150 150 240 200 150Z"/><path d="M200 150C236 85 322 85 322 150S236 215 200 150 78 85 78 150 164 215 200 150Z"/><circle r="5"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#loop"/></animateMotion></circle></svg>
+          <div class="tile__copy">
+            <h3>Some things are nobody else's business.</h3>
+            <p>Lock a Project or Notebook behind Face ID or Touch ID. A glance, and you're in.</p>
+            <p class="pro-note"><img src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24">Biometric lock</p>
+          </div>
+        </article>
       </div>
+    </div>
 
-      <div class="feature reveal">
-        <div class="feature__text">
-          <p class="section-label">Today</p>
-          <h3>Your day starts here.</h3>
-          <p>Where your Tasks stand, what you've been working on, and the week either side of you. All of it easy to take in, so you know what to do next.</p>
-        </div>
-        <div class="feature__art">
-          <div class="device device--tilt-today"><img src="img/shots/01-today-light.webp" alt="The Today screen, showing a week of dates with today selected, a count of the Tasks due, QuickStats tiles and a recent Activity feed." width="960" height="2087" loading="lazy"></div>
-        </div>
-      </div>
-
-      <div class="feature feature--flip reveal">
-        <div class="feature__text">
-          <p class="section-label">Projects</p>
-          <h3>Everything you’re working on.</h3>
-          <p>Sort your work into Projects, break them into Stacks, and mark each with any emoji you like. 🎯 🛒 🌱</p>
-          <p>And when a Task doesn’t belong anywhere yet, To Do is where it lands. No filing required.</p>
-          <div class="props props--covers" aria-hidden="true"><div class="prop cover" style="--d:0s"><img src="img/covers/folder-green.webp" alt="" width="300" height="359" loading="lazy"><span class="cover__name">Home</span><span class="cover__meta">3 Stacks &middot; 7 Tasks</span></div><div class="prop cover" style="--d:.09s"><img src="img/covers/folder-teal.webp" alt="" width="300" height="359" loading="lazy"><span class="cover__name">Travel</span><span class="cover__meta">2 Stacks &middot; 4 Tasks</span></div><div class="prop cover" style="--d:.18s"><img src="img/covers/folder-purple.webp" alt="" width="300" height="359" loading="lazy"><span class="cover__name">Studio</span><span class="cover__meta">2 Stacks &middot; 3 Tasks</span></div></div>
-          <p class="pro-caveat">Colour customisation and Backdrop only available with a PRO purchase. <a href="#pro">Learn more</a>.</p>
-        </div>
-        <div class="feature__art">
-          <div class="device device--tilt-organise"><img src="img/shots/03-projects-light.webp" alt="The Projects library, a grid of coloured folders named To Do, Work, Home, Travel and Studio." width="960" height="2087" loading="lazy"></div>
-        </div>
-      </div>
-
-      <div class="feature reveal">
-        <div class="feature__text">
-          <p class="section-label">Tasks &amp; Stacks</p>
-          <h3>Get ahead of the day.</h3>
-          <p>See what's done, what's due and what's slipping, without opening a single menu. An Important tab appears on its own when something genuinely needs you, and gets out of the way when it doesn't.</p>
-          <div class="props props--tasks" aria-hidden="true"><div class="prop tcard" style="--d:0s"><div class="tcard__top"><span class="tcard__date">21 Sep 2026</span><span class="tcard__play"><svg viewBox="0 0 16 16"><path d="M5.4 3.4 12 8l-6.6 4.6z" fill="currentColor"/></svg></span></div><p class="tcard__title">Finish the App&nbsp;Store shots</p><p class="tcard__note">Six shots, light and dark. Today view leads.</p><div class="tcard__icons"><svg viewBox="0 0 16 16"><path d="M2.2 7.4V2.6h4.8l6.7 6.7-4.8 4.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="5" cy="5" r="1" fill="currentColor"/></svg><svg viewBox="0 0 16 16"><rect x="2" y="3.2" width="12" height="10.4" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.6h12M5.4 2v2.4M10.6 2v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 6.2V9h2.2M6.2 1.8h3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16"><path d="M7 4.3h7M7 8h7M7 11.7h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><circle cx="3" cy="4.3" r="1.5" fill="currentColor"/><circle cx="3" cy="8" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><circle cx="3" cy="11.7" r="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/></svg></div><span class="tcard__flag">!</span></div><div class="prop tcard" style="--d:.09s"><div class="tcard__top"><span class="tcard__date">19 Sep 2026</span><span class="tcard__play"><svg viewBox="0 0 16 16"><path d="M5.4 3.4 12 8l-6.6 4.6z" fill="currentColor"/></svg></span></div><p class="tcard__title">Write the launch email</p><p class="tcard__note">Short. Lead with the one-time price.</p><div class="tcard__icons"><svg viewBox="0 0 16 16"><path d="M2.2 7.4V2.6h4.8l6.7 6.7-4.8 4.8z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><circle cx="5" cy="5" r="1" fill="currentColor"/></svg><svg viewBox="0 0 16 16"><rect x="2" y="3.2" width="12" height="10.4" rx="2.2" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M2 6.6h12M5.4 2v2.4M10.6 2v2.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg><svg viewBox="0 0 16 16"><circle cx="8" cy="9" r="5.3" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M8 6.2V9h2.2M6.2 1.8h3.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg></div></div></div>
-        </div>
-        <div class="feature__art">
-          <div class="device device--tilt-triage"><img src="img/shots/05b-tasks-light.webp" alt="A Stack of Tasks shown as cards, each with its date, content icons and a play button for its timer." width="960" height="2087" loading="lazy"></div>
-        </div>
-      </div>
-
-      <div class="feature feature--flip reveal">
-        <div class="feature__text">
-          <p class="section-label">Notes</p>
+    <div class="bento__half">
+      <article class="tile tile--notes rise">
+        <div class="tile__copy">
           <h3>Note it down.</h3>
           <p>When a Task won't cut it, write it down. Rich Notes with images, checklists and files, in Notebooks that look as good as they read.</p>
-          <div class="props props--covers" aria-hidden="true"><div class="prop cover" style="--d:0s"><img src="img/covers/cover-manilla.webp" alt="" width="300" height="373" loading="lazy"><span class="cover__name">Ideas</span><span class="cover__meta">12 Notes</span></div><div class="prop cover" style="--d:.09s"><img src="img/covers/cover-pink.webp" alt="" width="300" height="373" loading="lazy"><span class="cover__name">Recipes</span><span class="cover__meta">8 Notes</span></div><div class="prop cover" style="--d:.18s"><img src="img/covers/cover-blue.webp" alt="" width="300" height="373" loading="lazy"><span class="cover__name">Reading</span><span class="cover__meta">5 Notes</span></div></div>
         </div>
-        <div class="feature__art">
-          <div class="device device--tilt-write"><img src="img/shots/07-notebooks-light.webp" alt="The Notebooks library showing four branded notebook covers in manilla, purple, pink and green." width="960" height="2087" loading="lazy"></div>
+        <div class="tile__peek"><div class="dev"><img src="img/shots/notebook-yoga.webp" alt="The Yoga &amp; Breath Notebook, its pink cover over a photo of a purple water lily." width="900" height="1957" loading="lazy"></div></div>
+        <p class="pro-note"><img src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24">Cover colours and Backdrop photos</p>
+      </article>
+      <article class="tile tile--stats rise">
+        <div class="stats" aria-hidden="true">
+          <img src="img/shots/qs-moved.webp" alt="" width="444" height="349" loading="lazy">
+          <img src="img/shots/qs-milestone.webp" alt="" width="444" height="347" loading="lazy">
+          <img src="img/shots/qs-reno.webp" alt="" width="444" height="349" loading="lazy">
+          <img src="img/shots/qs-strongest.webp" alt="" width="444" height="347" loading="lazy">
+          <img src="img/shots/qs-launch.webp" alt="" width="444" height="349" loading="lazy">
+          <img src="img/shots/qs-waiting.webp" alt="" width="444" height="347" loading="lazy">
         </div>
-      </div>
-
-      <div class="feature reveal">
-        <div class="feature__text">
-          <p class="section-label">Focus</p>
-          <h3>One Task at a time, or all of them at once.</h3>
-          <p>Tap the play button on any timed Task and it opens full screen, in your Project's own colour. Swipe between everything you've got running. Several timers, all ticking at once, no juggling.</p>
+        <div class="tile__copy">
+          <h3>Know where you stand.</h3>
+          <p>QuickStats reflects how you're really going. No scores, and nothing to chase.</p>
+          <p class="pro-note"><img src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24">More QuickStats with Pro</p>
         </div>
-        <div class="feature__art">
-          <div class="device device--tilt-focus"><img src="img/shots/11-focus-timer-light.webp" alt="The full-screen Focus Timer showing a countdown of twenty minutes for the Task Book the flights." width="960" height="2087" loading="lazy"></div>
-        </div>
-      </div>
-
-      <div class="feature reveal qs-feature">
-        <div class="qs-fieldwrap" aria-hidden="true">
-          <div class="qs-field"><i></i><i class="qf--forest"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blush"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blue"></i><i></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--forest"></i><i></i><i class="qf--sage"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blue"></i><i></i><i class="qf--purple"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--pink"></i><i></i><i class="qf--forest"></i><i></i><i class="qf--blue"></i><i class="qf--teal"></i><i></i><i class="qf--sage"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blue"></i><i></i><i class="qf--pink"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--pink"></i><i></i><i class="qf--forest"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--purple"></i><i></i><i class="qf--blush"></i><i></i><i></i><i class="qf--forest"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blush"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blue"></i><i></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--forest"></i><i></i><i class="qf--sage"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blue"></i><i></i><i class="qf--purple"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--pink"></i><i></i><i class="qf--forest"></i><i></i><i class="qf--blue"></i><i class="qf--teal"></i><i></i><i class="qf--sage"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--blue"></i><i></i><i class="qf--pink"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--pink"></i><i></i><i class="qf--forest"></i><i></i><i class="qf--blue"></i><i></i><i class="qf--blue"></i><i class="qf--purple"></i><i></i><i class="qf--blush"></i><i></i></div>
-        </div>
-        <div class="feature__text">
-          <p class="section-label section-label--pro"><img src="img/icon/pro-badge.webp" alt="Pro feature" width="61" height="24" loading="lazy"></p>
-          <h3>QuickStats. Know where you stand.</h3>
-          <p>QuickStats reflects how you're really going. No scores, no streaks, nothing to chase. An insight shows up only when your history genuinely supports it, and says so plainly when it doesn't.</p>
-        </div>
-        <div class="feature__art">
-        <div class="qs-grid" aria-hidden="true">
-          <div class="qs qs--blue">
-            <span class="qs__top"><span class="qs__label">Kitchen Reno</span><span class="qs__icon qs__icon--plain"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.4" y="3.6" width="13.2" height="16.8" rx="2.6" fill="#fff"/><rect x="5.4" y="3.6" width="3.1" height="16.8" rx="1.4" fill="#D7DBE6"/></svg></span></span>
-            <span class="qs__val">6</span>
-            <span class="qs__sub">Task Completed</span>
-            <span class="qs__spark"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b></b><i></i><i></i></span>
-          </div>
-
-          <div class="qs qs--dark">
-            <span class="qs__top"><span class="qs__label">Top Projects</span><span class="qs__icon qs__icon--ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="currentColor" opacity=".16"/><path d="M12 17V7.6M7.9 11.7 12 7.6l4.1 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-            <span class="qs__rows"><span class="qs__row"><span class="qs__row-name">Fix Garage</span><span class="qs__row-n">9</span></span><span class="qs__row"><span class="qs__row-emoji">🥗</span><span class="qs__row-name">Get Healt&hellip;</span><span class="qs__row-n">7</span></span><span class="qs__row"><span class="qs__row-name">Launch App</span><span class="qs__row-n">4</span></span></span>
-          </div>
-
-          <div class="qs qs--flat">
-            <span class="qs__top"><span class="qs__label">Heads up</span><span class="qs__icon qs__icon--blue"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.6" fill="#fff"/><path d="M8.2 12.3l2.7 2.7 5-5.1" fill="none" stroke="#008DF2" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-            <span class="qs__val">24</span>
-            <span class="qs__sub">Incomplete Tasks need attention</span>
-            <span class="qs__note">Whenever you&rsquo;re ready.</span>
-          </div>
-
-          <div class="qs qs--flat">
-            <span class="qs__top"><span class="qs__label">Top Stacks</span><span class="qs__icon qs__icon--ghost"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.6" fill="currentColor" opacity=".16"/><path d="M12 17V7.6M7.9 11.7 12 7.6l4.1 4.1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
-            <span class="qs__rows"><span class="qs__row"><span class="qs__row-emoji">🏃</span><span class="qs__row-name">Move more</span><span class="qs__row-n">2</span></span><span class="qs__row"><span class="qs__row-emoji">🥦</span><span class="qs__row-name">Diet shak&hellip;</span><span class="qs__row-n">2</span></span><span class="qs__row"><span class="qs__row-emoji">😴</span><span class="qs__row-name">Rest up</span><span class="qs__row-n">2</span></span></span>
-          </div>
-
-          <div class="qs qs--flat">
-            <span class="qs__top"><span class="qs__label">Showing up</span><span class="qs__icon qs__icon--blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-8-4.9-8-10.1A4.4 4.4 0 0 1 12 7.3a4.4 4.4 0 0 1 8 2.6C20 15.1 12 20 12 20z" fill="currentColor"/></svg></span></span>
-            <span class="qs__val qs__val--inline">16 <em>Days you&rsquo;ve been active</em></span>
-            <span class="qs__gauge"><svg viewBox="0 0 120 70" aria-hidden="true"><defs><linearGradient id="qsg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#1D9F75"/><stop offset=".55" stop-color="#12D3FF"/><stop offset="1" stop-color="#12D3FF"/></linearGradient></defs><path d="M14 62a46 46 0 0 1 92 0" fill="none" stroke="#DDE1E8" stroke-width="13" stroke-linecap="round"/><path d="M14 62a46 46 0 0 1 92 0" fill="none" stroke="url(#qsg)" stroke-width="13" stroke-linecap="round" stroke-dasharray="144.5" stroke-dashoffset="46"/></svg></span>
-          </div>
-
-          <div class="qs qs--blurple qs--notebook">
-            <span class="qs__top"><span class="qs__label">Notebooks</span></span>
-            <span class="qs__val">4</span>
-            <span class="qs__sub">Notes taken</span>
-          </div>
-        </div>
-        </div>
-      </div>
-
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============================================ day or night -->
-  <section class="daynight-band" id="themes" data-mode="light">
-    <div class="daynight-band__copy reveal">
-      <p class="section-label">Gorgeous custom themes</p>
-      <h2>Project your style</h2>
-      <p class="lede">For however you’re feeling, InfiniTask’s gorgeous themes have you covered.</p>
-
-      <!-- Swatch fills are AppTheme.swatchGradient in Theme.swift, same order as
-           the app's Appearance screen: Light and Dark free, then the Pro row. -->
-      <div class="themes" role="radiogroup" aria-label="Preview a theme">
-        <div class="themes__row">
-          <button type="button" class="swatch swatch--light" data-mode="light" role="radio" aria-checked="false" aria-label="Light" title="Light"></button>
-          <button type="button" class="swatch swatch--dark" data-mode="dark" role="radio" aria-checked="false" aria-label="Dark" title="Dark"></button>
-        </div>
-        <p class="themes__pro">
-          <img src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-          <a href="#pro">Learn more</a>
-        </p>
-        <div class="themes__row themes__row--pro">
-          <button type="button" class="swatch swatch--taupe" data-mode="taupe" role="radio" aria-checked="false" aria-label="Taupe" title="Taupe"></button>
-          <button type="button" class="swatch swatch--rose" data-mode="rose" role="radio" aria-checked="false" aria-label="Rose" title="Rose"></button>
-          <button type="button" class="swatch swatch--matcha" data-mode="matcha" role="radio" aria-checked="false" aria-label="Matcha" title="Matcha"></button>
-          <button type="button" class="swatch swatch--grey" data-mode="grey" role="radio" aria-checked="false" aria-label="Moon Grey" title="Moon Grey"></button>
-          <button type="button" class="swatch swatch--black" data-mode="black" role="radio" aria-checked="false" aria-label="Pure Black" title="Pure Black"></button>
-        </div>
-      </div>
+<!-- ================================================== pro -->
+<section class="pro" id="pro" data-dark>
+  <div class="pro__light" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="pro__copy rise">
+      <img class="pro__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24">
+      <h2>Make it all yours.</h2>
+      <p>InfiniTask is complete for free. That's a promise, not a trial. Pro is for the people who love the app and fancy a little more.</p>
     </div>
+    <ul class="extras rise">
+      <li class="is-wide"><div class="extras__art extras__art--theme"><img src="img/art/pro-themes.webp" alt="" width="900" height="1070" loading="lazy"><span class="dots"><i class="dot dot--taupe"></i><i class="dot dot--rose"></i><i class="dot dot--matcha"></i><i class="dot dot--grey"></i><i class="dot dot--black"></i></span></div><h3><button type="button" data-sheet="themes" aria-haspopup="dialog">Project your style</button></h3><p>For however you're feeling, InfiniTask's gorgeous themes have you covered.</p><span class="extras__plus" aria-hidden="true"></span></li>
+      <li class="is-wide"><div class="extras__art extras__art--theme glow" data-glow aria-hidden="true"><canvas class="glow__stage" data-light="stage"></canvas><span class="dev dev--infinity"><canvas data-light="phone"></canvas><img src="img/shots/today-infinity.webp" alt="" width="860" height="1870" loading="lazy"></span><span class="dots"><i class="dot dot--infinity"></i></span></div><h3><button type="button" data-sheet="infinity" aria-haspopup="dialog">Meet Infinity</button></h3><p>A theme that's alive with light. It drifts behind your day and never looks the same twice.</p><span class="extras__plus" aria-hidden="true"></span></li>
+      <li><div class="extras__art"><img src="img/art/pro-folders.webp" alt="" width="800" height="452" loading="lazy"></div><h3><button type="button" data-sheet="folders" aria-haspopup="dialog">Bolder Folders</button></h3><p>Your Projects will shine.</p><span class="extras__plus" aria-hidden="true"></span></li>
+      <li><div class="extras__art"><img src="img/art/pro-notebooks.webp" alt="" width="800" height="441" loading="lazy"></div><h3><button type="button" data-sheet="notes" aria-haspopup="dialog">Hit Every Note</button></h3><p>Striking Notebook covers.</p><span class="extras__plus" aria-hidden="true"></span></li>
+      <li><div class="extras__art extras__art--fill"><img src="img/art/pro-backdrop.webp" alt="" width="760" height="520" loading="lazy"></div><h3><button type="button" data-sheet="backdrop" aria-haspopup="dialog">Backdrop</button></h3><p>Your own photos on Projects and Notebooks.</p><span class="extras__plus" aria-hidden="true"></span></li>
+      <li><div class="extras__art extras__art--fill extras__art--mid"><img src="img/art/pro-app-icons-card.webp" alt="" width="792" height="564" loading="lazy"></div><h3><button type="button" data-sheet="icons" aria-haspopup="dialog">50+ Gorgeous Icons</button></h3><p>App Icons to match your style.</p><span class="extras__plus" aria-hidden="true"></span></li>
+      <li><div class="extras__art"><img src="img/art/pro-biometrics.webp" alt="" width="800" height="786" loading="lazy"></div><h3><button type="button" data-sheet="secrets" aria-haspopup="dialog">Keep Your Secrets</button></h3><p>Lock Projects and Notebooks with biometrics.</p><span class="extras__plus" aria-hidden="true"></span></li>
+      <li><div class="extras__art extras__art--tiles"><img src="img/shots/qs-milestone.webp" alt="" width="444" height="348" loading="lazy"><img src="img/shots/qs-moved.webp" alt="" width="444" height="348" loading="lazy"><img src="img/shots/qs-launch.webp" alt="" width="444" height="348" loading="lazy"><img src="img/shots/qs-reno.webp" alt="" width="444" height="348" loading="lazy"><img src="img/shots/qs-waiting.webp" alt="" width="444" height="348" loading="lazy"><img src="img/shots/qs-strongest.webp" alt="" width="444" height="348" loading="lazy"></div><h3><button type="button" data-sheet="stats" aria-haspopup="dialog">QuickStats</button></h3><p>Keep track of the long game.</p><span class="extras__plus" aria-hidden="true"></span></li>
+    </ul>
+  </div>
+</section>
 
-    <div class="daynight-band__sky">
-      <div class="device device--lg daynight">
-        <div class="daynight__stack">
-          <!-- All seven are one Today screen (2026-10-24): the five Pro themes are
-               Craig's own captures, Light and Dark were taken to match from the
-               same simulator, so switching changes only the theme. -->
-          <img class="daynight__shot is-active" data-mode="light" src="img/shots/theme-light.webp" alt="The InfiniTask Today screen in the Light theme, with QuickStats showing 7 Tasks to finish and the Pro tile." width="920" height="2000" loading="lazy">
-          <img class="daynight__shot" data-mode="dark" src="img/shots/theme-dark.webp" alt="The same Today screen in the Dark theme." width="920" height="2000" loading="lazy">
-          <img class="daynight__shot" data-mode="taupe" src="img/shots/theme-taupe.webp" alt="The same Today screen in the Taupe theme." width="920" height="2000" loading="lazy">
-          <img class="daynight__shot" data-mode="rose" src="img/shots/theme-rose.webp" alt="The same Today screen in the Rose theme." width="920" height="2000" loading="lazy">
-          <img class="daynight__shot" data-mode="matcha" src="img/shots/theme-matcha.webp" alt="The same Today screen in the Matcha theme." width="920" height="2000" loading="lazy">
-          <img class="daynight__shot" data-mode="grey" src="img/shots/theme-grey.webp" alt="The same Today screen in the Moon Grey theme." width="920" height="2000" loading="lazy">
-          <img class="daynight__shot" data-mode="black" src="img/shots/theme-black.webp" alt="The same Today screen in the Pure Black theme." width="920" height="2000" loading="lazy">
-        </div>
-      </div>
+<!-- ================================================== the day -->
+<section class="sec">
+  <div class="wrap">
+    <div class="intro rise">
+      <h2>Get ahead of the day.</h2>
+      <p>Open the app and know what to do next. The Tasks that matter most rise to the top, and everything else waits its turn.</p>
     </div>
-  </section>
+    <div class="step">
+      <article class="tile tile--today rise">
+        <div class="tile__peek"><div class="dev"><img src="img/shots/today-light.webp" alt="Today, with the week's dates, a count of the Tasks due and QuickStats." width="860" height="1870" loading="lazy"></div></div>
+        <div class="tile__copy">
+          <h3>Your day starts here.</h3>
+          <p>Where your Tasks stand, what you've been working on, and the week either side of you.</p>
+        </div>
+      </article>
+      <article class="tile tile--stack rise">
+        <div class="tile__copy">
+          <h3>Every Stack, its own personality.</h3>
+          <p>Give each one an emoji and it's easy to spot. Press Play on any Task with a Timer and you're off.</p>
+        </div>
+        <div class="tile__peek"><div class="dev"><img src="img/shots/stack-surf.webp" alt="The Surf Spots Stack, with two Tasks and a Play button on the first." width="900" height="1957" loading="lazy"></div></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-  <!-- ============================================ unfolded -->
-  <section class="band band--tint band--edge" id="duo">
-    <div class="wrap wrap--wide center reveal">
-      <p class="section-label">iPhone Duo</p>
+<!-- ================================================== devices -->
+<section class="sky" id="devices" data-dark>
+  <div class="wrap sky__top">
+    <div class="sky__copy rise">
       <h2>Watch as your Tasks unfold.</h2>
-      <p class="lede" style="max-width:48ch;margin-inline:auto;">Unfold your Duo and InfiniTask makes the most of it. See more Projects, Stacks and Tasks, and more of your whole day in a single glance. Nothing extra to set up.</p>
-
-      <div class="unfold-track" data-unfold-track>
-        <div class="unfold-pin">
-          <div class="unfold" data-unfold data-frames="56" data-lead="0.25" data-tail="0.4" data-src="img/unfold/unfold-%d.webp">
-            <img class="unfold__still" src="img/unfold/unfold-55.webp" alt="A foldable iPhone opened flat, showing InfiniTask's Today screen in landscape with a vertical sidebar and QuickStats tiles across." width="1000" height="799" loading="lazy">
-            <canvas class="unfold__canvas" width="1000" height="799" aria-hidden="true"></canvas>
-          </div>
-          <p class="unfold__note">QuickStats and colour customisation only available with a PRO purchase.</p>
-        </div>
-      </div>
+      <p>Closed, it fits in your pocket. Open, it fits your whole day. More Projects, Stacks and Tasks to see, and a bigger screen to enjoy them on.</p>
+      <p class="fine">Folder colours come with <a href="#pro">Pro</a>.</p>
     </div>
-  </section>
+    <div class="dev dev--duo rise" id="duo"><img src="img/shots/duo-projects-dark.webp" alt="The Projects screen on an opened iPhone Duo in the Dark theme." width="1800" height="1266" loading="lazy"></div>
+  </div>
+  <div class="wrap three rise">
+    <div><div class="dev"><img src="img/shots/today-dark.webp" alt="" width="900" height="1957" loading="lazy"></div><h3>iPhone ready</h3><p>Your whole day, one tap away.</p></div>
+    <div><div class="dev dev--duo-folded"><img src="img/shots/duo-folded-today-dark.webp" alt="" width="800" height="1164" loading="lazy"></div><h3>Duo done</h3><p>Ready for day uno. And Duo.</p></div>
+    <div><div class="dev dev--pad"><img src="img/shots/ipad-today-dark.webp" alt="" width="2000" height="1500" loading="lazy"></div><h3>Big screen, check</h3><p>Available on iPad, wherever you go.</p></div>
+  </div>
+</section>
 
-  <!-- ============================================ Pro -->
-  <section class="band pro" id="pro" data-veil="#2B2450">
-    <div class="wrap wrap--wide">
-      <div class="pro__head reveal">
-        <div>
-          <p class="section-label section-label--pro"><img src="img/icon/pro-badge-orange.webp" alt="Pro" width="61" height="24" loading="lazy"></p>
-          <h2>Make it all yours.</h2>
-        </div>
-        <p class="pro__note">InfiniTask is complete for free. That's a promise, not a trial. Pro is for the people who love the app and fancy a little more.</p>
-      </div>
-
-      <div class="pro__grid reveal">
-        <button type="button" class="pro__card" data-sheet="folders">
-          <span class="pro__media"><img class="pro__card-img" src="img/art/pro-folders.webp" alt="" width="800" height="452" loading="lazy"></span>
-          <span class="pro__copy"><b>Bolder Folders.</b><i>Your Projects will shine.</i></span>
-          <span class="pro__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.6v8.8M3.6 8h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        </button>
-        <button type="button" class="pro__card" data-sheet="notes">
-          <span class="pro__media"><img class="pro__card-img" src="img/art/pro-notebooks.webp" alt="" width="800" height="441" loading="lazy"></span>
-          <span class="pro__copy"><b>Hit Every Note.</b><i>Striking Notebook covers.</i></span>
-          <span class="pro__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.6v8.8M3.6 8h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        </button>
-        <button type="button" class="pro__card" data-sheet="backdrop">
-          <span class="pro__media"><img class="pro__card-img pro__card-img--bleed" src="img/art/pro-backdrop.webp" alt="" width="760" height="520" loading="lazy"></span>
-          <span class="pro__copy"><b>Backdrop.</b><i>Add custom images to your Projects and Notebooks.</i></span>
-          <span class="pro__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.6v8.8M3.6 8h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        </button>
-        <button type="button" class="pro__card" data-sheet="icons">
-          <span class="pro__media"><img class="pro__card-img pro__card-img--bleed" src="img/art/pro-app-icons-bg.webp" alt="" width="800" height="655" loading="lazy"></span>
-          <span class="pro__copy"><b>50+ Gorgeous Icons.</b><i>App Icons to match your style.</i></span>
-          <span class="pro__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.6v8.8M3.6 8h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        </button>
-        <button type="button" class="pro__card" data-sheet="secrets">
-          <span class="pro__media"><img class="pro__card-img" src="img/art/pro-biometrics.webp" alt="" width="800" height="786" loading="lazy"></span>
-          <span class="pro__copy"><b>Keep Your Secrets.</b><i>Lock sensitive Projects and Notebooks with biometrics.</i></span>
-          <span class="pro__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.6v8.8M3.6 8h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        </button>
-        <button type="button" class="pro__card" data-sheet="stats">
-          <span class="pro__media"><img class="pro__card-img pro__card-img--bleed" src="img/art/pro-quickstats.webp" alt="" width="800" height="457" loading="lazy"></span>
-          <span class="pro__copy"><b>QuickStats.</b><i>Keep track of the long game. Plan your victory lap.</i></span>
-          <span class="pro__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.6v8.8M3.6 8h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        </button>
-        <button type="button" class="pro__card" data-sheet="support">
-          <span class="pro__media"><img class="pro__card-img" src="img/art/pro-support-heart.webp" alt="" width="432" height="450" loading="lazy"></span>
-          <span class="pro__copy"><b>Support Me.</b><i>I'm just a designer with a dream, not a big corporation.</i></span>
-          <span class="pro__plus" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 3.6v8.8M3.6 8h8.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
-        </button>
-      </div>
+<!-- ================================================== pricing -->
+<section class="price" id="pricing">
+  <div class="wrap">
+    <div class="intro rise">
+      <h2>No subscriptions or hidden&nbsp;costs.</h2>
+      <p>The whole core app is free. Pro is a one-time purchase for those who fancy a little extra spice.</p>
     </div>
-  </section>
-
-  <!-- ============================================ honest pricing
-       data-confetti: the app's Pro confetti rains here (site.js). -->
-  <section class="band band--tint band--edge" data-confetti>
-    <div class="wrap wrap--reading reveal">
-      <div class="center">
-        <p class="section-label">Pricing</p>
-        <h2>No subscriptions or hidden costs.</h2>
-      </div>
-      <div class="grid-cards" style="margin-top:2.5rem;">
-        <div class="card">
-          <h4>Become a PRO for life.</h4>
-          <p class="muted" style="margin:0;">Yes. One payment, yours for life, including Pro features added later. No subscription, no renewal, nothing that expires.</p>
-        </div>
-        <div class="card">
-          <h4>Will free features move behind Pro?</h4>
-          <p class="muted" style="margin:0;">No. The free app is the whole Task system, and it stays that way. Pro is only ever additive.</p>
-        </div>
-        <div class="card">
-          <h4>New phone?</h4>
-          <p class="muted" style="margin:0;">Your purchase lives with your Apple Account. Reinstall, tap Restore Purchases, and it all comes back.</p>
-        </div>
-        <div class="card">
-          <h4>Why not a subscription?</h4>
-          <p class="muted" style="margin:0;">Because an app like this should be something you own, not something you rent. Simple as that.</p>
-        </div>
-      </div>
-      <p class="center muted" style="margin-top:2rem;">And honestly: if you never buy Pro, you're not missing out on anything you need other than customisations. And that's by design.</p>
+    <div class="plans rise">
+      <article class="plan">
+        <h3>InfiniTask</h3>
+        <p class="plan__price">Free</p>
+        <ul>
+          <li>Projects, Stacks and Tasks</li>
+          <li>Notebooks and Notes</li>
+          <li>Timers and Focus Mode</li>
+          <li>Locations, checklists and Audio Notes</li>
+          <li>Light and Dark</li>
+        </ul>
+        <a class="btn btn--line" href="#get">Tell me when it's ready</a>
+      </article>
+      <article class="plan plan--pro" data-dark>
+        <img class="plan__mark" src="img/icon/logo-white.webp" alt="" aria-hidden="true" width="900" height="865">
+        <img class="pro__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24">
+        <p class="plan__price">Pay once</p>
+        <ul>
+          <li>Everything in the free app</li>
+          <li>Folder and Notebook colours</li>
+          <li>Backdrop photos</li>
+          <li>Taupe, Rose, Matcha, Moon Grey, Pure Black and Infinity</li>
+          <li>50+ App Icons</li>
+          <li>Biometric lock</li>
+          <li>More QuickStats</li>
+        </ul>
+        <p class="fine">Yours for life, including Pro features added later.</p>
+      </article>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- ============================================ get it -->
-  <section class="band" id="get">
-    <div class="wrap wrap--reading center reveal">
-      <p class="section-label">Get InfiniTask</p>
-      <h2>Almost ready.</h2>
-      <div class="card platform" style="margin-top:2rem;">
-        <img src="img/icon/app-icon.webp" alt="" width="120" height="120" loading="lazy">
-        <h4 style="margin-bottom:.2em;">iPhone</h4>
-        <p class="platform__os" style="margin-bottom:1rem;">iOS 26.5 or later</p>
-        <span class="badge-soon">Coming soon</span>
-      </div>
-
-      <div style="margin-top:3rem;">
-        <h3>Be first to know.</h3>
-        <p class="muted" style="max-width:40ch;margin-inline:auto;">Drop your email in and I'll tell you the day it lands on the App Store. Nothing else, ever.</p>
-        <form class="signup" id="signup" novalidate>
-          <label class="visually-hidden" for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
-          <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
-          <button class="btn btn--primary" type="submit">Notify me</button>
-        </form>
-        <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
-        <p class="small muted" style="max-width:42ch;margin:1rem auto 0;">Your email is only ever used to send you that one message. No tracking, no list swapping, unsubscribe any time. See the <a href="privacy.html">privacy policy</a>.</p>
-      </div>
+<!-- ================================================== questions and sign-up -->
+<section class="end" data-dark>
+  <div class="wrap qa">
+    <h2 class="rise">Good questions.</h2>
+    <div class="rise">
+      <details open><summary>Will free features move behind Pro?</summary><p>No. The free app is the whole Task system, and it stays that way. Pro is only ever additive.</p></details>
+      <details><summary>Why not a subscription?</summary><p>Because an app like this should be something you own, not something you rent. Simple as that.</p></details>
+      <details><summary>What if I get a new phone?</summary><p>Your purchase lives with your Apple Account. Reinstall, tap Restore Purchases, and it all comes back.</p></details>
+      <details><summary>Am I missing out without Pro?</summary><p>Honestly, no. If you never buy Pro, you're not missing anything you need other than customisations. And that's by design.</p></details>
     </div>
-  </section>
-
+  </div>
+  <div class="wrap get rise" id="get">
+    <img src="img/icon/app-icon.webp" alt="" width="460" height="460" loading="lazy">
+    <h2>Meticulously crafted to let you just get things done.</h2>
+    <p>Drop your email in and I'll tell you the day it lands on the App Store. Nothing else, ever.</p>
+    <form id="signup" novalidate>
+      <label class="hide" for="email">Email address</label>
+      <input type="email" id="email" name="email" placeholder="you@example.com" required autocomplete="email">
+      <button class="btn" type="submit">Notify me</button>
+    </form>
+    <p class="form-msg" id="formMsg" role="status" aria-live="polite"></p>
+    <p class="fine">No tracking, no list swapping, unsubscribe any time. See the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+  <footer class="wrap foot">
+    <span class="foot__brand"><img src="img/icon/app-icon.webp" alt="" width="460" height="460"><span class="wordmark" role="img" aria-label="InfiniTask"></span></span>
+    <nav aria-label="Footer"><a href="#features">Features</a><a href="#pro">Pro</a><a href="#pricing">Pricing</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
+    <span>&copy; <span id="year">2026</span> Craig Philips</span>
+  </footer>
+</section>
 </main>
 
-<footer class="footer">
-  <div class="wrap wrap--wide">
-    <div class="footer__row">
-      <span class="footer__brand">
-        <img src="img/icon/apple-touch-icon.png" alt="" width="180" height="180">
-        <span>InfiniTask</span>
-      </span>
-      <nav aria-label="Footer">
-        <a href="support.html">Support</a> &nbsp;
-        <a href="privacy.html">Privacy</a> &nbsp;
-        <a href="mailto:support@infinitask.app">Contact</a>
-      </nav>
-    </div>
-    <p class="footer__legal">Made by Craig Philips. &copy; <span id="year">2026</span> InfiniTask. All screenshots show the real app.</p>
-    <a class="to-top" href="#top">
-      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 13.2V3.4M3.9 7.5 8 3.4l4.1 4.1" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <span>Back to top</span>
-    </a>
+<!-- Pro features: one window, six panels, opened from the cards in #pro -->
+<dialog class="sheet" id="sheet" aria-label="Pro feature">
+  <button class="sheet__close" type="button" data-go="close" aria-label="Close"></button>
+  <div class="sheet__scroll">
+    <section class="sheet__panel" data-sheet="themes" aria-label="Project your style">
+      <div class="sheet__art"><img src="img/art/pro-themes.webp" alt="" width="900" height="1070" loading="lazy"></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>Project your style</h2>
+      <p>For however you're feeling, InfiniTask's gorgeous themes have you covered.</p>
+      <ul>
+        <li><i class="dot dot--taupe"></i><span><b>Taupe</b>Warm, soft and neutral.</span></li>
+        <li><i class="dot dot--rose"></i><span><b>Rose</b>A gentle, rosy blush.</span></li>
+        <li><i class="dot dot--matcha"></i><span><b>Matcha</b>Fresh and calm. No whisking needed.</span></li>
+        <li><i class="dot dot--grey"></i><span><b>Moon Grey</b>For when the sun goes down.</span></li>
+        <li><i class="dot dot--black"></i><span><b>Pure Black</b>As dark as it gets. For late night Tasks.</span></li>
+      </ul>
+    </section>
+    <section class="sheet__panel" data-sheet="infinity" aria-label="Meet Infinity">
+      <div class="sheet__art glow" data-glow aria-hidden="true"><canvas class="glow__stage" data-light="stage"></canvas><span class="dev dev--infinity"><canvas data-light="phone"></canvas><img src="img/shots/today-infinity.webp" alt="" width="860" height="1870" loading="lazy"></span></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>Meet Infinity</h2>
+      <p>Your day, in a whole new light.</p>
+      <ul>
+        <li><img src="img/icon/row-palette.webp" alt="" width="132" height="132" loading="lazy"><span><b>Alive with light</b>It drifts behind your day and never looks the same twice.</span></li>
+        <li><img src="img/icon/row-layout.webp" alt="" width="132" height="132" loading="lazy"><span><b>Where you spend your day</b>The light moves behind Today, Projects and Notebooks. Everywhere else wears its deep, dark colours.</span></li>
+        <li><img src="img/icon/row-photo.webp" alt="" width="132" height="132" loading="lazy"><span><b>Never in your way</b>It softens behind your words, and dims as you scroll.</span></li>
+      </ul>
+    </section>
+    <section class="sheet__panel" data-sheet="folders" aria-label="Bolder Folders">
+      <div class="sheet__art"><img src="img/art/pro-folders.webp" alt="" width="800" height="452" loading="lazy"></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>Bolder Folders</h2>
+      <p>Make every Project yours at a glance.</p>
+      <ul>
+        <li><img src="img/icon/row-palette.webp" alt="" width="132" height="132" loading="lazy"><span><b>The full colour palette</b>Fifteen folder colours, not the handful everyone else gives you.</span></li>
+        <li><img src="img/icon/row-photo.webp" alt="" width="132" height="132" loading="lazy"><span><b>Your own photo as a backdrop</b>Drop a picture in and the Project wears it.</span></li>
+        <li><img src="img/icon/row-layout.webp" alt="" width="132" height="132" loading="lazy"><span><b>Framed exactly how you like</b>Move and zoom the crop until it sits right. Your original is never touched.</span></li>
+      </ul>
+    </section>
+    <section class="sheet__panel" data-sheet="notes" aria-label="Hit Every Note">
+      <div class="sheet__art"><img src="img/art/pro-notebooks.webp" alt="" width="800" height="441" loading="lazy"></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>Hit Every Note</h2>
+      <p>Notebooks worth opening.</p>
+      <ul>
+        <li><img src="img/icon/row-palette.webp" alt="" width="132" height="132" loading="lazy"><span><b>Covers in the full palette</b>The same fifteen colours, on every Notebook.</span></li>
+        <li><img src="img/icon/row-photo.webp" alt="" width="132" height="132" loading="lazy"><span><b>Tell them apart at a glance</b>Colour does the sorting, so you stop reading titles.</span></li>
+        <li><img src="img/icon/row-layout.webp" alt="" width="132" height="132" loading="lazy"><span><b>Matched to your Projects</b>One palette across both, so the whole app hangs together.</span></li>
+      </ul>
+    </section>
+    <section class="sheet__panel" data-sheet="backdrop" aria-label="Backdrop">
+      <div class="sheet__art"><img src="img/art/notebook-sage.webp" alt="" width="458" height="579" loading="lazy"></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>Backdrop</h2>
+      <p>Add custom images to your Projects and Notebooks.</p>
+      <ul>
+        <li><img src="img/icon/row-palette.webp" alt="" width="132" height="132" loading="lazy"><span><b>Any photo you like</b>Pick one from your library and the Project wears it.</span></li>
+        <li><img src="img/icon/row-photo.webp" alt="" width="132" height="132" loading="lazy"><span><b>Framed exactly how you like</b>Move and zoom the crop until it sits right. Your original is never touched.</span></li>
+        <li><img src="img/icon/row-layout.webp" alt="" width="132" height="132" loading="lazy"><span><b>Notebooks too</b>The same treatment on both, so a set can share a look.</span></li>
+      </ul>
+    </section>
+    <section class="sheet__panel" data-sheet="icons" aria-label="50+ Gorgeous Icons">
+      <div class="sheet__art"></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>50+ Gorgeous Icons</h2>
+      <p>Your home screen, your call.</p>
+      <ul>
+        <li><img src="img/icon/row-palette.webp" alt="" width="132" height="132" loading="lazy"><span><b>Over fifty to choose from</b>Solid, gradient, folders and notebooks.</span></li>
+        <li><img src="img/icon/row-photo.webp" alt="" width="132" height="132" loading="lazy"><span><b>Changes in a tap</b>Pick one and your home screen updates straight away.</span></li>
+        <li><img src="img/icon/row-layout.webp" alt="" width="132" height="132" loading="lazy"><span><b>Drawn, not recoloured</b>Each one made properly, so none of them look like an afterthought.</span></li>
+      </ul>
+    </section>
+    <section class="sheet__panel" data-sheet="secrets" aria-label="Keep Your Secrets">
+      <div class="sheet__art"><img src="img/art/pro-biometrics.webp" alt="" width="800" height="786" loading="lazy"></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>Keep Your Secrets</h2>
+      <p>Some things are nobody else's business.</p>
+      <ul>
+        <li><img src="img/icon/row-palette.webp" alt="" width="132" height="132" loading="lazy"><span><b>Lock a Project or Notebook</b>Face ID or Touch ID stands between yours and everyone else.</span></li>
+        <li><img src="img/icon/row-photo.webp" alt="" width="132" height="132" loading="lazy"><span><b>A glance, and you're in</b>No password to remember, no extra step to take.</span></li>
+        <li><img src="img/icon/row-layout.webp" alt="" width="132" height="132" loading="lazy"><span><b>iOS does the checking</b>The app is only ever told yes or no. It never sees your face or your passcode.</span></li>
+      </ul>
+    </section>
+    <section class="sheet__panel" data-sheet="stats" aria-label="QuickStats">
+      <div class="sheet__art"><img src="img/art/quickstats-cascade-dark.webp" alt="" width="1038" height="1039" loading="lazy"></div>
+      <img class="sheet__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
+      <h2>QuickStats</h2>
+      <p>The honest version of how it's going.</p>
+      <ul>
+        <li><img src="img/icon/row-palette.webp" alt="" width="132" height="132" loading="lazy"><span><b>Drawn from your own history</b>Nothing appears until there is enough behind it to say honestly.</span></li>
+        <li><img src="img/icon/row-photo.webp" alt="" width="132" height="132" loading="lazy"><span><b>A mirror, not a scoreboard</b>It shows you how you work. It never tells you to do more.</span></li>
+        <li><img src="img/icon/row-layout.webp" alt="" width="132" height="132" loading="lazy"><span><b>Choose what you see</b>Customise picks the tiles that matter to you and hides the rest.</span></li>
+      </ul>
+    </section>
   </div>
-</footer>
-
-<dialog class="at" id="addThings" aria-labelledby="at-heading">
-  <h2 class="visually-hidden" id="at-heading">What you can add to a Task</h2>
-  <button class="at__close" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="at__inner">
-    <div class="at__rail" role="tablist" aria-label="Things you can add">
-        <button class="at__tab" role="tab" id="at-tab-due" aria-controls="at-panel-due" aria-selected="true" tabindex="0" data-key="due"><img src="img/art/feat-due.webp" alt="" width="224" height="224" loading="lazy"><span>Due Date</span></button>
-        <button class="at__tab" role="tab" id="at-tab-files" aria-controls="at-panel-files" aria-selected="false" tabindex="-1" data-key="files"><img src="img/art/feat-files.webp" alt="" width="224" height="224" loading="lazy"><span>Attachments</span></button>
-        <button class="at__tab" role="tab" id="at-tab-location" aria-controls="at-panel-location" aria-selected="false" tabindex="-1" data-key="location"><img src="img/art/feat-location.webp" alt="" width="224" height="224" loading="lazy"><span>Location</span></button>
-        <button class="at__tab" role="tab" id="at-tab-website" aria-controls="at-panel-website" aria-selected="false" tabindex="-1" data-key="website"><img src="img/art/feat-url.webp" alt="" width="224" height="224" loading="lazy"><span>Website</span></button>
-        <button class="at__tab" role="tab" id="at-tab-timeframe" aria-controls="at-panel-timeframe" aria-selected="false" tabindex="-1" data-key="timeframe"><img src="img/art/feat-timeframe.webp" alt="" width="224" height="224" loading="lazy"><span>Timeframe</span></button>
-        <button class="at__tab" role="tab" id="at-tab-tags" aria-controls="at-panel-tags" aria-selected="false" tabindex="-1" data-key="tags"><img src="img/art/feat-tags.webp" alt="" width="224" height="224" loading="lazy"><span>Tags</span></button>
-        <button class="at__tab" role="tab" id="at-tab-reminder" aria-controls="at-panel-reminder" aria-selected="false" tabindex="-1" data-key="reminder"><img src="img/art/feat-reminder.webp" alt="" width="224" height="224" loading="lazy"><span>Reminder</span></button>
-        <button class="at__tab" role="tab" id="at-tab-timer" aria-controls="at-panel-timer" aria-selected="false" tabindex="-1" data-key="timer"><img src="img/art/feat-timer.webp" alt="" width="224" height="224" loading="lazy"><span>Timer</span></button>
-        <button class="at__tab" role="tab" id="at-tab-checklist" aria-controls="at-panel-checklist" aria-selected="false" tabindex="-1" data-key="checklist"><img src="img/art/feat-checklist.webp" alt="" width="224" height="224" loading="lazy"><span>Checklist</span></button>
-        <button class="at__tab" role="tab" id="at-tab-linknote" aria-controls="at-panel-linknote" aria-selected="false" tabindex="-1" data-key="linknote"><img src="img/art/feat-linknote.webp" alt="" width="224" height="224" loading="lazy"><span>Link Note</span></button>
-        <button class="at__tab" role="tab" id="at-tab-importance" aria-controls="at-panel-importance" aria-selected="false" tabindex="-1" data-key="importance"><img src="img/art/feat-importance.webp" alt="" width="224" height="224" loading="lazy"><span>Importance</span></button>
-        <button class="at__tab" role="tab" id="at-tab-audionote" aria-controls="at-panel-audionote" aria-selected="false" tabindex="-1" data-key="audionote"><img src="img/art/feat-audionote.webp" alt="" width="224" height="224" loading="lazy"><span>Audio Note</span></button>
-    </div>
-    <div class="at__pane">
-        <div class="at__panel" role="tabpanel" id="at-panel-due" aria-labelledby="at-tab-due">
-          <h3 class="at__title">Due Date</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-due.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">DUE DATE</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row"><span class="fp__lab">Date</span><span class="fp__pill">23 Jun 2026</span><span class="fp__pill">09:00</span><span class="fp__warn"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 6v3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.6" r=".9" fill="currentColor"/></svg>Overdue</span></div></div>
-          </div>
-          <p>Pin a Task to a day, and to a time if the time matters. Today shows you what is due, and anything that slips turns Overdue so it cannot quietly disappear.</p>
-          <p>Leave the time off and it stays a day rather than a deadline.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-files" aria-labelledby="at-tab-files" hidden>
-          <h3 class="at__title">Attachments</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-files.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">ATTACHMENTS</span><span class="fp__remove">Remove all</span></div>
-            <div class="fp__body"><div class="fp__row fp__row--file"><span class="fp__thumb fp__thumb--a"></span><span class="fp__meta"><b>Photo</b><i>2.2 MB</i></span><span class="fp__btn">View</span><span class="fp__minus">&minus;</span></div><div class="fp__row fp__row--file"><span class="fp__thumb fp__thumb--b"></span><span class="fp__meta"><b>Scan.pdf</b><i>480 KB</i></span><span class="fp__btn">View</span><span class="fp__minus">&minus;</span></div><div class="fp__row fp__add"><span class="fp__plus">+</span>Add File</div></div>
-          </div>
-          <p>Photos, PDFs and whatever else the Task needs to carry. Attach from your library, from Files, or straight from the camera.</p>
-          <p>Every attachment is copied into the app on your device. Nothing is uploaded, because there is nowhere to upload it to.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-location" aria-labelledby="at-tab-location" hidden>
-          <h3 class="at__title">Location</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-location.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">LOCATION</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row fp__row--stack"><span class="fp__meta"><b>King&rsquo;s Cross Station</b><i>Euston Rd, London N1 9AL</i></span></div></div>
-          </div>
-          <p>Where the Task actually happens. Start typing and Apple Maps suggests matching places, or type the address yourself and skip the search entirely.</p>
-          <p>InfiniTask never asks for your location. The search is what you typed, nothing more.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-website" aria-labelledby="at-tab-website" hidden>
-          <h3 class="at__title">Website</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-url.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">WEBSITES</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row fp__row--stack"><span class="fp__meta"><b>Tickets and travel</b><i>nationalrail.co.uk</i></span></div><div class="fp__row fp__add"><span class="fp__plus">+</span>Add Website</div></div>
-          </div>
-          <p>Keep the link with the Task instead of hunting for it again later. Paste a URL and your phone reads the page title once, so the link arrives properly labelled rather than as a wall of address.</p>
-          <p>Type your own title instead and no request is made at all.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-timeframe" aria-labelledby="at-tab-timeframe" hidden>
-          <h3 class="at__title">Timeframe</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-timeframe.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">TIMEFRAME</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row"><span class="fp__lab">Start</span><span class="fp__pill">1 Jul 2026</span></div><div class="fp__row"><span class="fp__lab">End</span><span class="fp__pill">14 Jul 2026</span></div></div>
-          </div>
-          <p>Some work is a stretch rather than a deadline. Give a Task a start and an end and it reads as a run of days, not one date you are already behind on.</p>
-          <p>Useful for the things that are genuinely in progress rather than simply late.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-tags" aria-labelledby="at-tab-tags" hidden>
-          <h3 class="at__title">Tags</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-tags.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">TAGS</span></div>
-            <div class="fp__body"><div class="fp__tags"><span class="fp__tag"><img src="img/icon/tag-glyph.png" alt="" width="60" height="60" loading="lazy">Add</span><span class="fp__tag"><img src="img/icon/tag-glyph.png" alt="" width="60" height="60" loading="lazy">As</span><span class="fp__tag"><img src="img/icon/tag-glyph.png" alt="" width="60" height="60" loading="lazy">Many</span><span class="fp__tag"><img src="img/icon/tag-glyph.png" alt="" width="60" height="60" loading="lazy">Tags</span><span class="fp__tag"><img src="img/icon/tag-glyph.png" alt="" width="60" height="60" loading="lazy">As</span><span class="fp__tag"><img src="img/icon/tag-glyph.png" alt="" width="60" height="60" loading="lazy">You</span><span class="fp__tag"><img src="img/icon/tag-glyph.png" alt="" width="60" height="60" loading="lazy">Feel</span></div></div>
-          </div>
-          <p>Tag once, find anywhere. One set of Tags runs across your Tasks and Notes, so searching for a Tag rounds up everything that carries it.</p>
-          <p>Add as many as you like. Each one takes the colour of its Project or Notebook, so it always looks like it belongs.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-reminder" aria-labelledby="at-tab-reminder" hidden>
-          <h3 class="at__title">Reminder</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-reminder.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">REMINDER</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row"><span class="fp__lab">Alert</span><span class="fp__pill">23 Jun 2026</span><span class="fp__pill">08:30</span></div></div>
-          </div>
-          <p>A nudge at a time you choose, kept separate from the Due Date. Something can be due Friday and worth remembering on Wednesday.</p>
-          <p>Notifications are scheduled locally on your device, so nothing about the Task has to leave your phone to make one happen.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-timer" aria-labelledby="at-tab-timer" hidden>
-          <h3 class="at__title">Timer</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-timer.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">TIMER</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row"><span class="fp__val">1 minute <svg viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6 6.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="fp__play"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2 12.5 8 5 12.8z" fill="currentColor"/></svg></span></div></div>
-          </div>
-          <p>Work on one Task at a time. Set a length, press play, and the Focus Timer takes over with the rest of the app out of the way.</p>
-          <p>Start it from the Task, or from the play button on any Task card.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-checklist" aria-labelledby="at-tab-checklist" hidden>
-          <h3 class="at__title">Checklist</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-checklist.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">CHECKLIST</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row fp__row--tick"><span class="fp__tick fp__tick--on">&check;</span><span class="fp__done">Measure the alcove</span></div><div class="fp__row fp__row--tick"><span class="fp__tick fp__tick--on">&check;</span><span class="fp__done">Order the brackets</span></div><div class="fp__row fp__row--tick"><span class="fp__tick"></span><span>Borrow a spirit level</span></div><div class="fp__row fp__add"><span class="fp__plus">+</span>Add Item</div></div>
-          </div>
-          <p>Break a Task into steps and tick them off as you go, without turning one job into five separate Tasks.</p>
-          <p>Best for the Tasks that are really a short sequence: pack, book, confirm.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-linknote" aria-labelledby="at-tab-linknote" hidden>
-          <h3 class="at__title">Link Note</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-linknote.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">LINKED NOTES</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__row fp__row--stack"><span class="fp__meta"><b>Kitchen shelves</b><i>Measurements, two photos, the receipt</i></span></div></div>
-          </div>
-          <p>Some Tasks need more room than a Task gives them. Link one to a Note and the writing, images, checklists and files live in your Notebook, a tap away from the Task.</p>
-          <p>The Task stays short. The thinking goes where there is space for it.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-importance" aria-labelledby="at-tab-importance" hidden>
-          <h3 class="at__title">Importance</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-importance.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">IMPORTANCE</span><span class="fp__remove">Remove</span></div>
-            <div class="fp__body"><div class="fp__seg"><span>Low</span><span class="on">Medium</span><span>High</span></div></div>
-          </div>
-          <p>Low, Medium or High, each with a colour of its own. The Tasks that matter look like they matter, from across the screen, without opening anything.</p>
-          <p>Leave it off entirely and the Task carries no flag at all.</p>
-        </div>
-        <div class="at__panel" role="tabpanel" id="at-panel-audionote" aria-labelledby="at-tab-audionote" hidden>
-          <h3 class="at__title">Audio Note</h3>
-          <div class="fp">
-            <div class="fp__head"><img src="img/art/feat-audionote.webp" alt="" width="224" height="224" loading="lazy"><span class="fp__name">AUDIO NOTES</span><span class="fp__remove">Remove all</span></div>
-            <div class="fp__body"><div class="fp__row fp__row--file"><span class="fp__meta"><b>Shelf measurements</b><i>00:00:42 &bull; 24 Oct 2026 at 9:12 am</i></span><span class="fp__btn">View</span><span class="fp__minus">&minus;</span></div><div class="fp__row fp__row--file"><span class="fp__meta"><b>Notes from the builder</b><i>00:02:56 &bull; 22 Oct 2026 at 4:05 pm</i></span><span class="fp__btn">View</span><span class="fp__minus">&minus;</span></div><div class="fp__row fp__add"><span class="fp__plus">+</span>Add</div></div>
-          </div>
-          <p>Say it instead. Record an Audio Note on any Task or Note, give it a name, then play it back and scrub to the exact moment you need.</p>
-          <p>Recordings stay in the app on your device, and the microphone is only on while you&rsquo;re recording.</p>
-        </div>
-    </div>
-  </div>
+  <div class="sheet__nav"><button type="button" data-go="-1">Prev</button><span aria-hidden="true"></span><button type="button" data-go="1">Next</button></div>
 </dialog>
-
-<dialog class="ps" id="proSheet" aria-label="Pro feature">
-  <button class="ps__close" type="button" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M3 3l8 8M11 3l-8 8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <div class="ps__scroll">
-      <div class="ps__panel" data-sheet="folders" hidden>
-        <div class="ps__hero"><img src="img/art/pro-folders.webp" alt="" width="800" height="452" loading="lazy"></div>
-        <img class="ps__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-        <h2 class="ps__title">Bolder Folders</h2>
-        <p class="ps__sub">Make every Project yours at a glance.</p>
-        <ul class="ps__rows">
-          <li><span class="ps__icon"><img src="img/icon/row-palette.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>The full colour palette</b><i>Fifteen folder colours, not the handful everyone else gives you.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-photo.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Your own photo as a backdrop</b><i>Drop a picture in and the Project wears it.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-layout.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Framed exactly how you like</b><i>Move and zoom the crop until it sits right. Your original is never touched.</i></span></li>
-        </ul>
-      </div>
-      <div class="ps__panel" data-sheet="notes" hidden>
-        <div class="ps__hero"><img src="img/art/pro-notebooks.webp" alt="" width="800" height="441" loading="lazy"></div>
-        <img class="ps__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-        <h2 class="ps__title">Hit Every Note</h2>
-        <p class="ps__sub">Notebooks worth opening.</p>
-        <ul class="ps__rows">
-          <li><span class="ps__icon"><img src="img/icon/row-palette.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Covers in the full palette</b><i>The same fifteen colours, on every Notebook.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-photo.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Tell them apart at a glance</b><i>Colour does the sorting, so you stop reading titles.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-layout.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Matched to your Projects</b><i>One palette across both, so the whole app hangs together.</i></span></li>
-        </ul>
-      </div>
-      <div class="ps__panel" data-sheet="backdrop" hidden>
-        <div class="ps__hero"><img src="img/art/notebook-sage.webp" alt="" width="468" height="582" loading="lazy"></div>
-        <img class="ps__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-        <h2 class="ps__title">Backdrop</h2>
-        <p class="ps__sub">Add custom images to your Projects and Notebooks.</p>
-        <ul class="ps__rows">
-          <li><span class="ps__icon"><img src="img/icon/row-palette.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Any photo you like</b><i>Pick one from your library and the Project wears it.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-photo.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Framed exactly how you like</b><i>Move and zoom the crop until it sits right. Your original is never touched.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-layout.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Notebooks too</b><i>The same treatment on both, so a set can share a look.</i></span></li>
-        </ul>
-      </div>
-      <div class="ps__panel" data-sheet="icons" hidden>
-        <div class="ps__hero"><img src="img/art/pro-app-icons.webp" alt="" width="1110" height="579" loading="lazy"></div>
-        <img class="ps__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-        <h2 class="ps__title">50+ Gorgeous Icons</h2>
-        <p class="ps__sub">Your home screen, your call.</p>
-        <ul class="ps__rows">
-          <li><span class="ps__icon"><img src="img/icon/row-palette.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Over fifty to choose from</b><i>Solid, gradient, folders and notebooks.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-photo.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Changes in a tap</b><i>Pick one and your home screen updates straight away.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-layout.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Drawn, not recoloured</b><i>Each one made properly, so none of them look like an afterthought.</i></span></li>
-        </ul>
-      </div>
-      <div class="ps__panel" data-sheet="secrets" hidden>
-        <div class="ps__hero"><img src="img/art/pro-biometrics.webp" alt="" width="800" height="786" loading="lazy"></div>
-        <img class="ps__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-        <h2 class="ps__title">Keep Your Secrets</h2>
-        <p class="ps__sub">Some things are nobody else's business.</p>
-        <ul class="ps__rows">
-          <li><span class="ps__icon"><img src="img/icon/row-palette.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Lock a Project</b><i>Face ID or Touch ID stands between it and everyone else.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-photo.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>A glance, and you're in</b><i>No password to remember, no extra step to take.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-layout.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>iOS does the checking</b><i>The app is only ever told yes or no. It never sees your face or your passcode.</i></span></li>
-        </ul>
-      </div>
-      <div class="ps__panel" data-sheet="stats" hidden>
-        <div class="ps__hero"><img src="img/art/quickstats-cascade-dark.webp" alt="" width="1038" height="1039" loading="lazy"></div>
-        <img class="ps__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-        <h2 class="ps__title">QuickStats</h2>
-        <p class="ps__sub">The honest version of how it's going.</p>
-        <ul class="ps__rows">
-          <li><span class="ps__icon"><img src="img/icon/row-palette.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Drawn from your own history</b><i>Nothing appears until there is enough behind it to say honestly.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-photo.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>No scores, no streaks</b><i>Nothing to keep up, and nothing to break.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-layout.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Choose what you see</b><i>Customise picks the tiles that matter to you and hides the rest.</i></span></li>
-        </ul>
-      </div>
-      <div class="ps__panel" data-sheet="support" hidden>
-        <div class="ps__hero"><img src="img/art/pro-support.webp" alt="" width="800" height="800" loading="lazy"></div>
-        <img class="ps__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24" loading="lazy">
-        <h2 class="ps__title">Support Me</h2>
-        <p class="ps__sub">One payment, to one person.</p>
-        <ul class="ps__rows">
-          <li><span class="ps__icon"><img src="img/icon/row-palette.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>Made by one designer</b><i>I'm a designer with a dream, not a big corporation.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-photo.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>One purchase, not a subscription</b><i>Pay once. No renewal, no expiry, nothing to cancel.</i></span></li>
-          <li><span class="ps__icon"><img src="img/icon/row-layout.webp" alt="" width="66" height="66" loading="lazy"></span><span class="ps__rowtext"><b>It keeps the app going</b><i>Pro buys the time to keep making this better.</i></span></li>
-        </ul>
-      </div>
-  </div>
-  <div class="ps__nav">
-    <button class="ps__prev" type="button"><svg viewBox="0 0 8 13" aria-hidden="true"><path d="M6.5 1.5 2 6.5l4.5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg> Prev</button>
-    <button class="ps__next" type="button">Next <svg viewBox="0 0 8 13" aria-hidden="true"><path d="M1.5 1.5 6 6.5l-4.5 5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-</dialog>
-
-<script src="js/site.js?v=20261115181500"></script>
+<script src="js/infinity-light.js?v=20261227n"></script>
+<script src="js/new.js?v=20261227n"></script>
 </body>
 </html>
