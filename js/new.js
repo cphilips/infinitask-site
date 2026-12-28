@@ -61,7 +61,9 @@
       if (!g.seen || !window.InfinityLight) { return; }
       if (!g.lights) {
         g.lights = all('[data-light]', root).map(function (c) {
-          var light = InfinityLight(c, c.dataset.light === 'stage' ? { sharp: 1, level: 0.5, fade: 0.2 } :
+          var kind = c.dataset.light, tier = /ultra|infinite|stars/.test(kind) && SupporterLight(c, kind);
+          // The app runs ULTRA and INFINITE at full speed; Infinity's clock is a touch slower.
+          var light = tier ? function (time) { tier(time / 0.9); } : InfinityLight(c, c.dataset.light === 'stage' ? { sharp: 1, level: 0.5, fade: 0.2 } :
             { sharp: 2, wide: 402, level: 0.426, fade: 0.57, words: PHONE_WORDS });
           if (light) { c.classList.add('is-ready'); }
           return light;
@@ -112,7 +114,7 @@
   pick('light');
   }
 
-  all('.extras [data-glow]').forEach(function (el) { glow(el, function () { return true; }); });
+  all('.extras [data-glow], .tiers [data-glow]').forEach(function (el) { glow(el, function () { return true; }); });
 
   /* Pro cards open one window that steps through every feature */
   var sheet = $('#sheet');

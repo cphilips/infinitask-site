@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>InfiniTask: Gorgeous task management for everyone</title>
-<meta name="description" content="Most task apps make you choose between beautiful and simple. InfiniTask doesn't. Coming soon to the App Store. One purchase, no subscription.">
+<meta name="description" content="Most task apps make you choose between beautiful and simple. InfiniTask doesn't. Coming soon to the App Store. Pro is one purchase, no subscription needed.">
 <meta property="og:title" content="InfiniTask: Gorgeous task management for everyone">
 <meta property="og:description" content="Meticulously crafted to let you just get things done.">
 <meta property="og:image" content="https://cphilips.github.io/infinitask-site/img/icon/icon-512.png">
@@ -14,7 +14,7 @@
 <meta name="theme-color" content="#0B0C14">
 <script>document.documentElement.className = 'js';</script>
 <link rel="preload" href="fonts/hanken-grotesk-latin-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/new.css?v=20261228a">
+<link rel="stylesheet" href="css/new.css?v=20261228j">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -256,8 +256,8 @@
 <section class="price" id="pricing">
   <div class="wrap">
     <div class="intro rise">
-      <h2>No subscriptions or hidden&nbsp;costs.</h2>
-      <p>The whole core app is free. Pro is a one-time purchase for those who fancy a little extra spice.</p>
+      <h2>Pay once for Pro. No&nbsp;hidden&nbsp;costs.</h2>
+      <p>The whole core app is free, with no ads, and you can help keep it that way: buy Pro once for a little extra spice, or support InfiniTask whenever you&nbsp;like.</p>
     </div>
     <div class="plans rise">
       <article class="plan">
@@ -275,7 +275,7 @@
       <article class="plan plan--pro" data-dark>
         <img class="plan__mark" src="img/icon/logo-white.webp" alt="" aria-hidden="true" width="900" height="865">
         <h3 class="plan__brand"><img src="img/icon/app-icon.webp" alt="" width="460" height="460"><span class="wordmark" role="img" aria-label="InfiniTask"></span><img class="pro__badge" src="img/icon/pro-badge.webp" alt="Pro" width="61" height="24"></h3>
-        <p class="plan__price">Pay once</p>
+        <p class="plan__price">InfiniTask Pro</p>
         <ul>
           <li>Everything in the free app</li>
           <li>Folder and Notebook colours</li>
@@ -288,6 +288,37 @@
         <p class="fine">Yours for life, including Pro features added later.</p>
       </article>
     </div>
+    <!-- ULTRA and INFINITE. Prices match SupportPrices in the app. -->
+    <div class="tiers rise">
+      <article class="plan plan--tier plan--ultra" data-dark data-glow>
+        <canvas class="plan__sky" data-light="ultra" aria-hidden="true"></canvas>
+        <h3 class="plan__brand"><img src="img/icon/app-icon.webp" alt="" width="460" height="460"><span class="wordmark" role="img" aria-label="InfiniTask"></span><span class="tier tier--ultra" data-burst><img src="img/icon/logo-white.webp" alt="" width="900" height="865"><span>ULTRA</span></span></h3>
+        <p class="plan__price">Ultra Supporter</p>
+        <ul>
+          <li>Helps keep InfiniTask ad-free</li>
+          <li>Everything in Pro</li>
+          <li>ULTRA badge on your picture</li>
+          <li>Moving ULTRA backgrounds</li>
+          <li>ULTRA QuickStats tile</li>
+          <li>Just for looks, no extra features</li>
+        </ul>
+        <p class="fine">Completely opt-in, at A$20 a month. Cancel any time and you go back to Pro, which is yours for&nbsp;life.</p>
+      </article>
+      <article class="plan plan--tier plan--infinite" data-dark data-glow>
+        <canvas class="plan__sky" data-light="infinite" aria-hidden="true"></canvas>
+        <h3 class="plan__brand"><img src="img/icon/app-icon.webp" alt="" width="460" height="460"><span class="wordmark" role="img" aria-label="InfiniTask"></span><span class="tier tier--infinite" data-burst><canvas data-light="stars" aria-hidden="true"></canvas><img src="img/icon/logo-white.webp" alt="" width="900" height="865"><span>INFINITE</span></span></h3>
+        <p class="plan__price">Infinite Supporter</p>
+        <ul>
+          <li>Helps keep InfiniTask ad-free</li>
+          <li>Everything in Pro</li>
+          <li>INFINITE badge on your picture</li>
+          <li>Moving INFINITE backgrounds</li>
+          <li>INFINITE QuickStats tile</li>
+          <li>Just for looks, no extra features</li>
+        </ul>
+        <p class="fine">Completely opt-in, at A$40 a month. Cancel any time and you go back to Pro, which is yours for&nbsp;life.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -297,7 +328,7 @@
     <h2 class="rise">Good questions.</h2>
     <div class="rise">
       <details open><summary>Will free features move behind Pro?</summary><p>No. The free app is the whole Task system, and it stays that way. Pro is only ever additive.</p></details>
-      <details><summary>Why not a subscription?</summary><p>Because an app like this should be something you own, not something you rent. Simple as that.</p></details>
+      <details><summary>Does Pro need a subscription?</summary><p>No. An app like this should be something you own, not something you rent. Simple as that.</p></details>
       <details><summary>What if I get a new phone?</summary><p>Your purchase lives with your Apple Account. Reinstall, tap Restore Purchases, and it all comes back.</p></details>
       <details><summary>Am I missing out without Pro?</summary><p>Honestly, no. If you never buy Pro, you're not missing anything you need other than customisations. And that's by design.</p></details>
     </div>
@@ -419,7 +450,8 @@
   </div>
   <div class="sheet__nav"><button type="button" data-go="-1">Prev</button><span aria-hidden="true"></span><button type="button" data-go="1">Next</button></div>
 </dialog>
-<script src="js/infinity-light.js?v=20261228a"></script>
-<script src="js/new.js?v=20261228a"></script>
+<script src="js/infinity-light.js?v=20261228j"></script>
+<script src="js/supporter-light.js?v=20261228j"></script>
+<script src="js/new.js?v=20261228j"></script>
 </body>
 </html>
